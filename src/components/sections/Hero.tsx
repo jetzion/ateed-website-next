@@ -262,7 +262,7 @@ export function Hero({ data }: HeroProps) {
               stagger={0.05}
               delay={0.2}
             >
-              Software crafted to empower your future
+              Empowering Businesses Through Software and Meaningful AI.
             </TextReveal>
 
             <FadeIn delay={0.6}>
