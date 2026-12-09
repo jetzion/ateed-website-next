@@ -250,7 +250,7 @@ export function Hero({ data }: HeroProps) {
       <div className="container mx-auto px-4 lg:px-8 relative z-10">
         <div className="flex items-center justify-between gap-8 lg:gap-16">
           {/* Left: text */}
-          <div className="max-w-xl flex-1">
+          <div className="max-w-2xl flex-1">
             <FadeIn delay={0.1}>
               <div className="flex items-center gap-3 mb-5">
                 <span className="h-px w-8 bg-accent/50" />
@@ -270,7 +270,7 @@ export function Hero({ data }: HeroProps) {
             </TextReveal>
 
             <FadeIn delay={0.6}>
-              <p className="text-lg md:text-xl text-text-secondary leading-relaxed max-w-xl mb-8">
+              <p className="text-lg md:text-xl text-text-secondary leading-relaxed mb-8">
                 {data?.fields?.introText || DEFAULT_INTRO}
               </p>
             </FadeIn>
