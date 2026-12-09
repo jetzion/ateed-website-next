@@ -7,6 +7,7 @@ import { FadeIn } from "@/components/animations/FadeIn";
 import { Button } from "@/components/ui/Button";
 import { ScrollCue } from "@/components/ui/ScrollCue";
 import { AgentCard, ChatbotCard } from "./HeroAiCards";
+import { useCardRotation } from "@/hooks/useCardRotation";
 
 /** Shown when the Contentful "Heading" field is empty. */
 const DEFAULT_HEADING = "Empowering Businesses Through Software and Meaningful AI.";
@@ -36,6 +37,7 @@ export function Hero({ data }: HeroProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const artRef = useRef<HTMLDivElement>(null);
   const cardsContainerRef = useRef<HTMLDivElement>(null);
+  useCardRotation(cardsContainerRef);
 
   // Mouse parallax for floating cards
   const handleMouseMove = useCallback((e: MouseEvent) => {
@@ -387,6 +389,9 @@ export function Hero({ data }: HeroProps) {
               </div>
             </div>
 
+            <ChatbotCard />
+            <AgentCard />
+
             {/* Card 2: Deploy notification — top right */}
             <div
               className="hero-card absolute opacity-0"
@@ -658,9 +663,6 @@ export function Hero({ data }: HeroProps) {
                 </div>
               </div>
             </div>
-
-            <ChatbotCard />
-            <AgentCard />
           </div>
         </div>
       </div>
