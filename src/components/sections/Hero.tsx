@@ -7,6 +7,9 @@ import { FadeIn } from "@/components/animations/FadeIn";
 import { Button } from "@/components/ui/Button";
 import { ScrollCue } from "@/components/ui/ScrollCue";
 
+/** Shown when the Contentful "Heading" field is empty. */
+const DEFAULT_HEADING = "Empowering Businesses Through Software and Meaningful AI.";
+
 /** Shown when the Contentful "Intro Text" field is empty. */
 const DEFAULT_INTRO =
   "From concept to code — we build custom web apps, mobile platforms, and AI solutions that scale with your ambitions.";
@@ -14,6 +17,7 @@ const DEFAULT_INTRO =
 interface HeroProps {
   data?: {
     fields?: {
+      heading?: string;
       introText?: string;
       heroImage?: {
         fields?: {
@@ -262,7 +266,7 @@ export function Hero({ data }: HeroProps) {
               stagger={0.05}
               delay={0.2}
             >
-              Empowering Businesses Through Software and Meaningful AI.
+              {data?.fields?.heading || DEFAULT_HEADING}
             </TextReveal>
 
             <FadeIn delay={0.6}>
