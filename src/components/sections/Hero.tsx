@@ -6,6 +6,7 @@ import { TextReveal } from "@/components/animations/TextReveal";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { Button } from "@/components/ui/Button";
 import { ScrollCue } from "@/components/ui/ScrollCue";
+import { AgentCard, ChatbotCard } from "./HeroAiCards";
 
 /** Shown when the Contentful "Heading" field is empty. */
 const DEFAULT_HEADING = "Empowering Businesses Through Software and Meaningful AI.";
@@ -657,6 +658,9 @@ export function Hero({ data }: HeroProps) {
                 </div>
               </div>
             </div>
+
+            <ChatbotCard />
+            <AgentCard />
           </div>
         </div>
       </div>
