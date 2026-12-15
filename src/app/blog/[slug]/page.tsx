@@ -288,6 +288,7 @@ export default async function BlogPostPage({
                     src={authorAvatar}
                     alt={authorName}
                     fill
+                    sizes="48px"
                     className="object-cover"
                   />
                 </div>
@@ -384,6 +385,7 @@ export default async function BlogPostPage({
                   src={heroImageUrl}
                   alt={post.fields.title}
                   fill
+                  sizes="(max-width: 896px) 100vw, 896px"
                   className="object-cover"
                   priority
                 />
@@ -427,9 +429,11 @@ export default async function BlogPostPage({
                     relatedAuthor?.fields?.name || "Anonymous";
                   const relatedAuthorAvatar = getImageUrl(
                     relatedAuthor?.fields?.profilePicture?.fields?.file?.url,
+                    64,
                   );
                   const relatedImageUrl = getImageUrl(
                     relatedPost.fields.heroImage?.fields?.file?.url,
+                    800,
                   );
                   const relatedDate = formatDate(
                     relatedPost.fields.publishDate || relatedPost.sys.createdAt,
@@ -457,6 +461,7 @@ export default async function BlogPostPage({
                             src={relatedImageUrl}
                             alt={relatedPost.fields.title}
                             fill
+                            sizes="(max-width: 768px) 100vw, 33vw"
                             className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                           />
                         </Link>
@@ -480,6 +485,7 @@ export default async function BlogPostPage({
                                   src={relatedAuthorAvatar}
                                   alt={relatedAuthorName}
                                   fill
+                                  sizes="24px"
                                   className="object-cover"
                                 />
                               </div>

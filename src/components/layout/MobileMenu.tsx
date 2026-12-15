@@ -110,7 +110,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           <Image
             src="/logo-with-name.png"
             alt="Ateed Tech"
-            width={180}
+            width={191}
             height={36}
             className="h-8 w-auto"
           />
