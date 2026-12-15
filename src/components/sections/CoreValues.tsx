@@ -65,7 +65,7 @@ export function CoreValues({ data }: CoreValuesProps) {
   }
 
   return (
-    <section ref={sectionRef} className="relative pt-20 pb-28 lg:py-28 bg-bg-primary">
+    <section ref={sectionRef} className="relative py-20 lg:py-24 bg-bg-primary">
       <div className="container mx-auto px-4 lg:px-8">
         <FadeIn>
           <SectionHeading eyebrow="Our Values">

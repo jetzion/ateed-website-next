@@ -134,7 +134,7 @@ export function TechStack({ data }: TechStackProps) {
   if (!data || data.length === 0) return null;
 
   return (
-    <section ref={sectionRef} className="relative py-24 lg:py-32 bg-bg-primary">
+    <section ref={sectionRef} className="relative py-20 lg:py-24 bg-bg-primary">
       <div className="container mx-auto px-4 lg:px-8">
         <FadeIn>
           <SectionHeading eyebrow="Technology">Our stack</SectionHeading>

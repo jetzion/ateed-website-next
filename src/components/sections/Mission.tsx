@@ -72,7 +72,7 @@ export function Mission({ data }: MissionProps) {
     <section
       ref={sectionRef}
       id="mission"
-      className="relative py-28 lg:py-36 bg-bg-primary overflow-x-clip scroll-mt-24"
+      className="relative py-20 lg:py-24 bg-bg-primary overflow-x-clip scroll-mt-24"
     >
       {/* Blue background that grows outward */}
       <div
