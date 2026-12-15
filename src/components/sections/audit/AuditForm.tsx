@@ -73,7 +73,7 @@ export function AuditForm({ onSubmit }: AuditFormProps) {
       className="rounded-2xl p-8 lg:p-10"
       style={glassmorphicStyle}
     >
-      <h2 className="font-serif heading-md font-normal text-text-primary mb-2">
+      <h2 className="font-serif heading-lg font-normal text-text-primary mb-2">
         Audit your website
       </h2>
       <p className="text-text-secondary mb-8">

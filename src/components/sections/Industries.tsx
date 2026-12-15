@@ -111,7 +111,7 @@ export function Industries({ data }: IndustriesProps) {
 
                     {/* Heading + accent line wrapper */}
                     <div className="w-fit mb-4">
-                      <h3 className="font-serif text-xl md:text-2xl font-normal text-text-primary transition-colors duration-300 group-hover:text-[var(--card-accent)]">
+                      <h3 className="font-serif heading-sm font-normal text-text-primary transition-colors duration-300 group-hover:text-[var(--card-accent)]">
                         {industry.fields?.industryName}
                       </h3>
                       <div

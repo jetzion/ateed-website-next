@@ -70,7 +70,7 @@ const richTextOptions: Options = {
     [BLOCKS.PARAGRAPH]: (node, next) =>
       `<p class="mb-6 text-[#78716C] leading-relaxed">${next(node.content)}</p>`,
     [BLOCKS.HEADING_1]: (node, next) =>
-      `<h1 class="font-serif text-4xl font-normal mb-6 mt-8 text-[#1C1917]">${next(node.content)}</h1>`,
+      `<h2 class="font-serif text-4xl font-normal mb-6 mt-8 text-[#1C1917]">${next(node.content)}</h2>`,
     [BLOCKS.HEADING_2]: (node, next) =>
       `<h2 class="font-serif text-3xl font-normal mb-4 mt-8 text-[#1C1917]">${next(node.content)}</h2>`,
     [BLOCKS.HEADING_3]: (node, next) =>
@@ -411,7 +411,7 @@ export default async function BlogPostPage({
                   More to Read
                 </span>
               </div>
-              <h2 className="font-serif heading-md font-normal text-text-primary mb-10">
+              <h2 className="font-serif heading-lg font-normal text-text-primary mb-10">
                 Latest Stories
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -465,7 +465,7 @@ export default async function BlogPostPage({
                         <Link
                           href={`/blog/${getSlug(relatedPost.fields.title)}`}
                         >
-                          <h3 className="font-serif font-normal text-text-primary mb-2 hover:text-accent transition-colors duration-300 line-clamp-2">
+                          <h3 className="font-serif text-xl font-normal text-text-primary mb-2 hover:text-accent transition-colors duration-300 line-clamp-2">
                             {relatedPost.fields.title}
                           </h3>
                         </Link>

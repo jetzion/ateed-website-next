@@ -86,7 +86,7 @@ export function FeaturedPost({
             </span>
 
             <Link href={`/blog/${slug}`}>
-              <h2 className="font-serif text-2xl md:text-3xl font-normal text-text-primary mb-4 hover:text-accent transition-colors duration-300">
+              <h2 className="font-serif heading-md font-normal text-text-primary mb-4 hover:text-accent transition-colors duration-300">
                 {title}
               </h2>
             </Link>

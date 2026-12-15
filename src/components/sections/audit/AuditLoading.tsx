@@ -64,7 +64,7 @@ export function AuditLoading() {
       }}
     >
       <div className="text-center mb-8">
-        <h2 className="font-serif heading-md font-normal text-text-primary mb-2">
+        <h2 className="font-serif heading-lg font-normal text-text-primary mb-2">
           Analyzing your website
         </h2>
         <p className="text-text-secondary flex items-center justify-center gap-1">

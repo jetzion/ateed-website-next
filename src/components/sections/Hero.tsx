@@ -155,7 +155,7 @@ export function Hero({ data }: HeroProps) {
   return (
     <section
       ref={containerRef}
-      className="hero-section relative min-h-[75svh] pt-16 lg:pt-20 flex items-center overflow-x-clip bg-bg-primary"
+      className="hero-section relative min-h-[75svh] pt-16 pb-24 lg:pt-20 lg:pb-0 flex items-center overflow-x-clip bg-bg-primary"
     >
       {/* Grain texture overlay */}
       <div className="hero-grain" />
