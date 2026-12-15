@@ -186,64 +186,67 @@ export default async function ServicePage({
             )}
           </header>
 
-          {imageUrl && (
-            <div className="relative aspect-[2/1] rounded-lg overflow-hidden mb-14 lg:mb-20">
-              <Image
-                src={imageUrl}
-                alt={image?.description || image?.title || title}
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-width: 1280px) 100vw, 1216px"
-              />
-            </div>
-          )}
-
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-20">
-            <section>
-              <h2 className="font-serif heading-md font-normal text-text-primary mb-6">
-                Overview
-              </h2>
-              <div className="space-y-5 max-w-[65ch]">
-                {paragraphs.map((p) => (
-                  <p
-                    key={p}
-                    className="text-text-secondary text-lg leading-relaxed"
-                  >
-                    {p}
-                  </p>
-                ))}
-              </div>
-            </section>
-
-            {highlights.length > 0 && (
+          {/* Desktop: Overview and offer on the left, image on the right. Phones: image first. */}
+          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-start">
+            <div className="space-y-12">
               <section>
                 <h2 className="font-serif heading-md font-normal text-text-primary mb-6">
-                  What we offer
+                  Overview
                 </h2>
-                <ul className="divide-y divide-black/10 border-y border-black/10">
-                  {highlights.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3 py-3.5 text-text-primary"
+                <div className="space-y-5 max-w-[65ch]">
+                  {paragraphs.map((p) => (
+                    <p
+                      key={p}
+                      className="text-text-secondary text-lg leading-relaxed"
                     >
-                      <span
-                        className="size-2 shrink-0 rounded-full mt-[0.55em]"
-                        style={{ backgroundColor: accent.dot }}
-                        aria-hidden="true"
-                      />
-                      {item}
-                    </li>
+                      {p}
+                    </p>
                   ))}
-                </ul>
+                </div>
               </section>
+
+              {highlights.length > 0 && (
+                <section>
+                  <h2 className="font-serif heading-md font-normal text-text-primary mb-6">
+                    What we offer
+                  </h2>
+                  <ul className="divide-y divide-black/10 border-y border-black/10">
+                    {highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-3 py-3.5 text-text-primary"
+                      >
+                        <span
+                          className="size-2 shrink-0 rounded-full mt-[0.55em]"
+                          style={{ backgroundColor: accent.dot }}
+                          aria-hidden="true"
+                        />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </div>
+
+            {imageUrl && (
+              <div className="relative aspect-[2/1] rounded-lg overflow-hidden -order-1 lg:order-none lg:sticky lg:top-28">
+                <Image
+                  src={imageUrl}
+                  alt={image?.description || image?.title || title}
+                  fill
+                  priority
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 600px"
+                />
+              </div>
             )}
           </div>
 
           {faqs.length > 0 && (
             <section
               aria-labelledby="faq-heading"
-              className="mt-20 lg:mt-28 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-20"
+              className="mt-20 lg:mt-28 grid gap-8 lg:grid-cols-2 lg:gap-16"
             >
               <h2
                 id="faq-heading"
