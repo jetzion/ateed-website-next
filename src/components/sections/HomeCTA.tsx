@@ -32,7 +32,7 @@ export function HomeCTA() {
 
           <FadeIn delay={0.5}>
             <Button variant="secondary" href="/contact">
-              Start a Conversation
+              Book a Free Consultation
             </Button>
           </FadeIn>
         </div>

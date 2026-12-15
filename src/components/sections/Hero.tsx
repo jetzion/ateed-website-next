@@ -291,7 +291,7 @@ export function Hero({ data }: HeroProps) {
             <FadeIn delay={0.8}>
               <div className="flex flex-wrap gap-4">
                 <Button variant="secondary" href="/contact">
-                  Start a Conversation
+                  Book a Free Consultation
                 </Button>
                 <Button variant="ghost" href="#services">
                   Explore Services <span aria-hidden="true">→</span>
