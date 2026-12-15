@@ -1,4 +1,5 @@
 import { createClient, Entry, EntrySkeletonType } from "contentful";
+import { serviceSlug, type Service } from "@/lib/services";
 
 // Contentful client — Content Delivery API (serves published content).
 const contentful = createClient({
@@ -46,6 +47,18 @@ export async function getServices() {
     include: 2,
   });
   return response.items;
+}
+
+/** All services in display order, typed. */
+export async function getServiceList() {
+  return (await getServices()) as unknown as Service[];
+}
+
+/** The service whose title slugifies to `slug`, with its display index. */
+export async function getServiceBySlug(slug: string) {
+  const services = await getServiceList();
+  const index = services.findIndex((s) => serviceSlug(s.fields.title) === slug);
+  return index === -1 ? null : { service: services[index], index, services };
 }
 
 // Sorted by the editor-set "Order" field (lowest first); creation date breaks ties.

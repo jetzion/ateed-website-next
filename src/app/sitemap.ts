@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
-import { getBlogPosts } from "@/lib/contentful";
+import { getBlogPosts, getServiceList } from "@/lib/contentful";
+import { serviceSlug } from "@/lib/services";
 
 function getSlug(title: string) {
   return encodeURIComponent(title.trim().toLowerCase().replace(/\s+/g, "-"));
@@ -68,5 +69,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error("Error fetching blog posts for sitemap:", error);
   }
 
-  return [...staticPages, ...blogPages];
+  // One page per service
+  let servicePages: MetadataRoute.Sitemap = [];
+  try {
+    const services = await getServiceList();
+    servicePages = services.map((s) => ({
+      url: `${baseUrl}/services/${serviceSlug(s.fields.title)}`,
+      lastModified: s.sys.updatedAt ? new Date(s.sys.updatedAt) : new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    }));
+  } catch (error) {
+    console.error("Error fetching services for sitemap:", error);
+  }
+
+  return [...staticPages, ...servicePages, ...blogPages];
 }
