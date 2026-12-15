@@ -34,14 +34,28 @@ interface Service {
   };
 }
 
-// modalContent is a plain long-text field with blank-line paragraph breaks.
-// Split into paragraphs and drop empties so we can render real <p> tags.
-function toParagraphs(text?: string): string[] {
+type Block = { type: "p"; text: string } | { type: "ul"; items: string[] };
+
+const LIST_ITEM = /^\s*[-*]\s+/;
+
+/**
+ * Split modalContent (Contentful long text, markdown editor) into blocks.
+ * Blank lines separate blocks; a block whose lines all start with "- " or
+ * "* " is an unordered list, anything else is a paragraph.
+ */
+function toBlocks(text?: string): Block[] {
   if (!text) return [];
   return text
     .split(/\n{2,}/)
-    .map((p) => p.replace(/\s+/g, " ").trim())
-    .filter(Boolean);
+    .map((b) => b.trim())
+    .filter(Boolean)
+    .map((b): Block => {
+      const lines = b.split("\n").filter((l) => l.trim());
+      if (lines.every((l) => LIST_ITEM.test(l))) {
+        return { type: "ul", items: lines.map((l) => l.replace(LIST_ITEM, "").trim()) };
+      }
+      return { type: "p", text: b.replace(/\s+/g, " ") };
+    });
 }
 
 interface ServicesProps {
@@ -211,13 +225,22 @@ export function Services({ data }: ServicesProps) {
         accentColor={activeColor}
       >
         <div className="space-y-4">
-          {toParagraphs(activeService?.fields?.modalContent).map(
-            (paragraph, i) => (
+          {toBlocks(activeService?.fields?.modalContent).map((block, i) =>
+            block.type === "ul" ? (
+              <ul
+                key={i}
+                className="list-disc pl-5 space-y-1 text-text-secondary text-[0.95rem] leading-relaxed"
+              >
+                {block.items.map((item, j) => (
+                  <li key={j}>{item}</li>
+                ))}
+              </ul>
+            ) : (
               <p
                 key={i}
                 className="text-text-secondary text-[0.95rem] leading-relaxed"
               >
-                {paragraph}
+                {block.text}
               </p>
             ),
           )}
