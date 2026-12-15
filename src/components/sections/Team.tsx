@@ -84,7 +84,7 @@ export function Team({ data }: TeamProps) {
     : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
 
   return (
-    <section ref={sectionRef} className="relative py-20 lg:py-28 bg-bg-cream overflow-hidden">
+    <section ref={sectionRef} className="relative py-20 lg:py-24 bg-bg-cream overflow-hidden">
       {/* Grain texture */}
       <div className="hero-grain" />
 
