@@ -9,6 +9,7 @@ import { FadeIn } from "@/components/animations/FadeIn";
 import { Button } from "@/components/ui/Button";
 import { ScrollCue } from "@/components/ui/ScrollCue";
 import { contentfulImageUrl } from "@/lib/contentfulImage";
+import { renderInline } from "@/lib/inline";
 import {
   serviceAccent,
   serviceHighlights,
@@ -50,7 +51,10 @@ export function Services({ data }: ServicesProps) {
   if (!data || data.length === 0) return null;
 
   return (
-    <section id="services" className="relative pt-20 pb-28 lg:pt-24 lg:pb-32 bg-bg-cream">
+    <section
+      id="services"
+      className="relative pt-20 pb-28 lg:pt-24 lg:pb-32 bg-bg-cream"
+    >
       <div className="container mx-auto px-4 lg:px-8">
         <FadeIn>
           <SectionHeading eyebrow="What We Do">Services</SectionHeading>
@@ -145,7 +149,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
                     style={{ backgroundColor: accent.dot }}
                     aria-hidden="true"
                   />
-                  {item}
+                  {renderInline(item)}
                 </li>
               ))}
             </ul>

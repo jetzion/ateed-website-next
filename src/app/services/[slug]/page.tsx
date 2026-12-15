@@ -5,12 +5,14 @@ import { notFound } from "next/navigation";
 import { getServiceBySlug, getServiceList } from "@/lib/contentful";
 import { contentfulImageUrl } from "@/lib/contentfulImage";
 import { Button } from "@/components/ui/Button";
+import { renderInline, stripInline } from "@/lib/inline";
 import {
   serviceAccent,
   serviceHighlights,
   serviceParagraphs,
   parseFaqs,
   serviceSlug,
+  snippet,
   type Service,
 } from "@/lib/services";
 
@@ -24,10 +26,10 @@ export async function generateStaticParams() {
   return services.map((s) => ({ slug: serviceSlug(s.fields.title) }));
 }
 
-/** Search snippet: the first overview paragraph, else the card tagline. */
+/** Full summary: the first overview paragraph, else the card tagline. */
 function serviceDescription(service: Service) {
   const first = serviceParagraphs(service.fields.modalContent)[0];
-  return first ?? service.fields.cardText ?? "";
+  return stripInline(first ?? service.fields.cardText ?? "");
 }
 
 export async function generateMetadata({
@@ -41,7 +43,8 @@ export async function generateMetadata({
 
   const { service } = found;
   const title = service.fields.title ?? "Service";
-  const description = serviceDescription(service);
+  // Search engines cut descriptions at ~160 characters.
+  const description = snippet(serviceDescription(service));
   // Social-card image as JPEG (webp OG images don't render everywhere).
   const url = service.fields.image?.fields?.file?.url;
   const ogImage = url
@@ -49,11 +52,11 @@ export async function generateMetadata({
     : undefined;
 
   return {
-    title,
+    title: `${title} Services`,
     description,
     alternates: { canonical: `/services/${slug}` },
     openGraph: {
-      title: `${title} | Ateed Tech`,
+      title: `${title} Services | Ateed Tech`,
       description,
       type: "website",
       images: ogImage ? [ogImage] : undefined,
@@ -101,7 +104,10 @@ export default async function ServicePage({
                   name: title,
                   itemListElement: highlights.map((name) => ({
                     "@type": "Offer",
-                    itemOffered: { "@type": "Service", name },
+                    itemOffered: {
+                      "@type": "Service",
+                      name: stripInline(name),
+                    },
                   })),
                 }
               : undefined,
@@ -135,10 +141,10 @@ export default async function ServicePage({
               "@type": "FAQPage",
               mainEntity: faqs.map((f) => ({
                 "@type": "Question",
-                name: f.question,
+                name: stripInline(f.question),
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: f.answer.join("\n\n"),
+                  text: stripInline(f.answer.join("\n\n")),
                 },
               })),
             }),
@@ -171,24 +177,43 @@ export default async function ServicePage({
             </ol>
           </nav>
 
-          <header className="max-w-3xl mb-10 lg:mb-14">
-            <h1 className="font-serif heading-xl font-normal text-text-primary text-balance">
-              {title}
-            </h1>
-            <div
-              className="w-12 h-[2px] rounded-full mt-5 mb-6"
-              style={{ backgroundColor: accent.dot }}
-            />
-            {service.fields.cardText && (
-              <p className="text-xl text-text-secondary leading-relaxed">
-                {service.fields.cardText}
-              </p>
-            )}
-          </header>
+          {/*
+            Desktop: header and text on the left, image on the right from the
+            title down. Phones: header, image, then text (DOM order).
+          */}
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-12 items-start">
+            <header>
+              <h1 className="font-serif heading-xl font-normal text-text-primary text-balance">
+                {title}
+              </h1>
+              <div
+                className="w-12 h-[2px] rounded-full mt-5 mb-6"
+                style={{ backgroundColor: accent.dot }}
+              />
+              {service.fields.cardText && (
+                <p className="text-xl text-text-secondary leading-relaxed mb-8">
+                  {service.fields.cardText}
+                </p>
+              )}
+              <Button variant="primary" href="/contact">
+                Book a Free Consultation
+              </Button>
+            </header>
 
-          {/* Desktop: Overview and offer on the left, image on the right. Phones: image first. */}
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-start">
-            <div className="space-y-12">
+            {imageUrl && (
+              <div className="relative aspect-[2/1] rounded-lg overflow-hidden lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-28">
+                <Image
+                  src={imageUrl}
+                  alt={image?.description?.trim() || image?.title || title}
+                  fill
+                  priority
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 600px"
+                />
+              </div>
+            )}
+
+            <div className="space-y-12 lg:col-start-1">
               <section>
                 <h2 className="font-serif heading-md font-normal text-text-primary mb-6">
                   Overview
@@ -199,7 +224,7 @@ export default async function ServicePage({
                       key={p}
                       className="text-text-secondary text-lg leading-relaxed"
                     >
-                      {p}
+                      {renderInline(p)}
                     </p>
                   ))}
                 </div>
@@ -221,26 +246,13 @@ export default async function ServicePage({
                           style={{ backgroundColor: accent.dot }}
                           aria-hidden="true"
                         />
-                        {item}
+                        {renderInline(item)}
                       </li>
                     ))}
                   </ul>
                 </section>
               )}
             </div>
-
-            {imageUrl && (
-              <div className="relative aspect-[2/1] rounded-lg overflow-hidden -order-1 lg:order-none lg:sticky lg:top-28">
-                <Image
-                  src={imageUrl}
-                  alt={image?.description || image?.title || title}
-                  fill
-                  priority
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 600px"
-                />
-              </div>
-            )}
           </div>
 
           {faqs.length > 0 && (
@@ -248,17 +260,44 @@ export default async function ServicePage({
               aria-labelledby="faq-heading"
               className="mt-20 lg:mt-28 grid gap-8 lg:grid-cols-2 lg:gap-16"
             >
-              <h2
-                id="faq-heading"
-                className="font-serif heading-md font-normal text-text-primary"
-              >
-                Frequently asked questions
-              </h2>
+              <div>
+                <h2
+                  id="faq-heading"
+                  className="font-serif heading-md font-normal text-text-primary mb-4"
+                >
+                  Frequently asked questions
+                </h2>
+                <p className="text-text-secondary leading-relaxed mb-4 max-w-sm">
+                  Don&apos;t see your question? We&apos;re happy to talk it
+                  through.
+                </p>
+                <Link
+                  href="/contact"
+                  className="group inline-flex items-center gap-1.5 font-medium rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-cream"
+                  style={{ color: accent.text }}
+                >
+                  Talk to us
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    className="transition-transform group-hover:translate-x-0.5"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </Link>
+              </div>
               <div className="divide-y divide-black/10 border-y border-black/10">
                 {faqs.map((f) => (
                   <details key={f.question} className="group/faq">
                     <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-lg text-text-primary [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-cream rounded-sm">
-                      <span>{f.question}</span>
+                      <span>{renderInline(f.question)}</span>
                       <svg
                         width="20"
                         height="20"
@@ -279,7 +318,7 @@ export default async function ServicePage({
                           key={p}
                           className="text-text-secondary leading-relaxed"
                         >
-                          {p}
+                          {renderInline(p)}
                         </p>
                       ))}
                     </div>
