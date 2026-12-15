@@ -82,6 +82,10 @@ export default async function ServicePage({
   const highlights = serviceHighlights(service.fields.modalContent);
   const others = services.filter((_, i) => i !== index);
   const faqs = parseFaqs(service.fields.faQs);
+  const half = Math.ceil(faqs.length / 2);
+  const faqColumns = [faqs.slice(0, half), faqs.slice(half)].filter(
+    (c) => c.length > 0,
+  );
 
   return (
     <>
@@ -254,11 +258,8 @@ export default async function ServicePage({
           </div>
 
           {faqs.length > 0 && (
-            <section
-              aria-labelledby="faq-heading"
-              className="mt-20 lg:mt-28 grid gap-8 lg:grid-cols-2 lg:gap-16"
-            >
-              <div>
+            <section aria-labelledby="faq-heading" className="mt-20 lg:mt-28">
+              <div className="mb-8 lg:mb-10">
                 <h2
                   id="faq-heading"
                   className="font-serif heading-md font-normal text-text-primary mb-4"
@@ -291,36 +292,46 @@ export default async function ServicePage({
                   </svg>
                 </Link>
               </div>
-              <div className="divide-y divide-black/10 border-y border-black/10">
-                {faqs.map((f) => (
-                  <details key={f.question} className="group/faq">
-                    <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-lg text-text-primary [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-cream rounded-sm">
-                      <span>{renderInline(f.question)}</span>
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke={accent.text}
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        aria-hidden="true"
-                        className="mt-1 shrink-0 transition-transform duration-300 group-open/faq:rotate-45"
-                      >
-                        <path d="M12 5v14M5 12h14" />
-                      </svg>
-                    </summary>
-                    <div className="space-y-4 pb-6 pr-10 max-w-[65ch]">
-                      {f.answer.map((p) => (
-                        <p
-                          key={p}
-                          className="text-text-secondary leading-relaxed"
-                        >
-                          {renderInline(p)}
-                        </p>
-                      ))}
-                    </div>
-                  </details>
+              {/* Two independent columns, so opening one answer never stretches the other. */}
+              <div className="grid lg:grid-cols-2 lg:gap-x-16 items-start">
+                {faqColumns.map((column, i) => (
+                  <div
+                    key={i}
+                    className={`divide-y divide-black/10 border-b border-black/10 ${
+                      i === 0 ? "border-t" : "lg:border-t"
+                    }`}
+                  >
+                    {column.map((f) => (
+                      <details key={f.question} className="group/faq">
+                        <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-lg text-text-primary [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-cream rounded-sm">
+                          <span>{renderInline(f.question)}</span>
+                          <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke={accent.text}
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            aria-hidden="true"
+                            className="mt-1 shrink-0 transition-transform duration-300 group-open/faq:rotate-45"
+                          >
+                            <path d="M12 5v14M5 12h14" />
+                          </svg>
+                        </summary>
+                        <div className="space-y-4 pb-6 pr-10 max-w-[65ch]">
+                          {f.answer.map((p) => (
+                            <p
+                              key={p}
+                              className="text-text-secondary leading-relaxed"
+                            >
+                              {renderInline(p)}
+                            </p>
+                          ))}
+                        </div>
+                      </details>
+                    ))}
+                  </div>
                 ))}
               </div>
             </section>
