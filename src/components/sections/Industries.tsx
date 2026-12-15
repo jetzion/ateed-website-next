@@ -5,7 +5,6 @@ import Image from "next/image";
 import { useGSAP, gsap } from "@/hooks/useGSAP";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FadeIn } from "@/components/animations/FadeIn";
-import { ScrollCue } from "@/components/ui/ScrollCue";
 import { contentfulImageUrl } from "@/lib/contentfulImage";
 
 // Accent per card position (order is set in Contentful).
@@ -153,7 +152,6 @@ export function Industries({ data }: IndustriesProps) {
           })}
         </div>
       </div>
-      <ScrollCue className="bottom-6" />
     </section>
   );
 }

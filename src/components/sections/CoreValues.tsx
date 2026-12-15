@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { useGSAP, gsap } from "@/hooks/useGSAP";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FadeIn } from "@/components/animations/FadeIn";
-import { ScrollCue } from "@/components/ui/ScrollCue";
 
 // Accent colors matching Services section editorial style
 const VALUE_COLORS = [
@@ -127,7 +126,6 @@ export function CoreValues({ data }: CoreValuesProps) {
           )}
         </div>
       </div>
-      <ScrollCue className="bottom-6" />
     </section>
   );
 }
