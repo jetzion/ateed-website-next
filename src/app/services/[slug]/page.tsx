@@ -9,6 +9,7 @@ import {
   serviceAccent,
   serviceHighlights,
   serviceParagraphs,
+  parseFaqs,
   serviceSlug,
   type Service,
 } from "@/lib/services";
@@ -77,6 +78,7 @@ export default async function ServicePage({
   const paragraphs = serviceParagraphs(service.fields.modalContent);
   const highlights = serviceHighlights(service.fields.modalContent);
   const others = services.filter((_, i) => i !== index);
+  const faqs = parseFaqs(service.fields.faqs);
 
   return (
     <>
@@ -124,6 +126,25 @@ export default async function ServicePage({
           }),
         }}
       />
+      {faqs.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: faqs.map((f) => ({
+                "@type": "Question",
+                name: f.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: f.answer.join("\n\n"),
+                },
+              })),
+            }),
+          }}
+        />
+      )}
 
       <article className="pt-28 lg:pt-36 pb-20 lg:pb-28 bg-bg-cream">
         <div className="container mx-auto px-4 lg:px-8">
@@ -218,6 +239,52 @@ export default async function ServicePage({
               </section>
             )}
           </div>
+
+          {faqs.length > 0 && (
+            <section
+              aria-labelledby="faq-heading"
+              className="mt-20 lg:mt-28 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-20"
+            >
+              <h2
+                id="faq-heading"
+                className="font-serif heading-md font-normal text-text-primary"
+              >
+                Frequently asked questions
+              </h2>
+              <div className="divide-y divide-black/10 border-y border-black/10">
+                {faqs.map((f) => (
+                  <details key={f.question} className="group/faq">
+                    <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-lg text-text-primary [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-cream rounded-sm">
+                      <span>{f.question}</span>
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke={accent.text}
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        aria-hidden="true"
+                        className="mt-1 shrink-0 transition-transform duration-300 group-open/faq:rotate-45"
+                      >
+                        <path d="M12 5v14M5 12h14" />
+                      </svg>
+                    </summary>
+                    <div className="space-y-4 pb-6 pr-10 max-w-[65ch]">
+                      {f.answer.map((p) => (
+                        <p
+                          key={p}
+                          className="text-text-secondary leading-relaxed"
+                        >
+                          {p}
+                        </p>
+                      ))}
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
 
           <section className="mt-20 lg:mt-28 rounded-lg bg-bg-dark px-6 py-12 lg:px-16 lg:py-16 text-center">
             <h2 className="font-serif heading-lg font-normal text-white mb-4 text-balance">

@@ -3,6 +3,7 @@ export interface Service {
     title?: string;
     cardText?: string;
     modalContent?: string;
+    faqs?: string;
     image?: {
       fields?: {
         title?: string;
@@ -77,4 +78,31 @@ export function serviceHighlights(text?: string): string[] {
 /** Paragraphs of modalContent, without its bullet lists. */
 export function serviceParagraphs(text?: string): string[] {
   return toBlocks(text).flatMap((b) => (b.type === "p" ? [b.text] : []));
+}
+
+export interface Faq {
+  question: string;
+  answer: string[];
+}
+
+/**
+ * Parse the `faqs` field (Contentful long text, markdown editor). Each FAQ
+ * starts with a "## Question" line; the lines below it, split on blank
+ * lines, are the answer's paragraphs.
+ */
+export function parseFaqs(text?: string): Faq[] {
+  if (!text) return [];
+  return text
+    .split(/^##\s+/m)
+    .slice(1)
+    .map((chunk) => {
+      const [first, ...rest] = chunk.split("\n");
+      const answer = rest
+        .join("\n")
+        .split(/\n{2,}/)
+        .map((p) => p.replace(/\s+/g, " ").trim())
+        .filter(Boolean);
+      return { question: first.trim(), answer };
+    })
+    .filter((f) => f.question && f.answer.length > 0);
 }
