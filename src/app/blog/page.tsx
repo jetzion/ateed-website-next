@@ -142,7 +142,7 @@ export default async function BlogPage() {
                 All Posts
               </span>
             </div>
-            <h2 className="font-serif heading-md font-normal text-text-primary mb-8">
+            <h2 className="font-serif heading-lg font-normal text-text-primary mb-8">
               Latest Stories
             </h2>
 

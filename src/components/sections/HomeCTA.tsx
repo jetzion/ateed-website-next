@@ -17,7 +17,7 @@ export function HomeCTA() {
         <div>
           <TextReveal
             as="h2"
-            className="font-serif heading-lg heading-one-line font-normal text-white mb-6"
+            className="font-serif heading-lg font-normal text-white text-balance max-w-4xl mx-auto mb-6"
             stagger={0.04}
           >
             Ready to solve a business challenge with the right technology?

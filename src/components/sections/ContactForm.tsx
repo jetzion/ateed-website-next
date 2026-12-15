@@ -108,7 +108,7 @@ export function ContactForm() {
           "0 8px 32px rgba(30,80,160,0.08), 0 1px 3px rgba(0,0,0,0.03)",
       }}
     >
-      <h2 className="font-serif heading-md font-normal text-text-primary mb-2">
+      <h2 className="font-serif heading-lg font-normal text-text-primary mb-2">
         Let us hear from you
       </h2>
       <p className="text-text-secondary mb-8">
