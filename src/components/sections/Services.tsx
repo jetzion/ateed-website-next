@@ -105,7 +105,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
             {/* Stretched link: the whole card is the click target */}
             <Link
               href={href}
-              className="focus-visible:outline-none after:absolute after:inset-0"
+              className="focus-visible:outline-none after:absolute after:inset-0 after:z-10"
             >
               {title}
             </Link>
