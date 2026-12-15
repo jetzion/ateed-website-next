@@ -67,7 +67,7 @@ export function Navbar() {
               <Image
                 src="/logo-with-name.png"
                 alt="Ateed Tech"
-                width={140}
+                width={149}
                 height={28}
                 className="h-6 lg:h-7 w-auto"
                 priority
