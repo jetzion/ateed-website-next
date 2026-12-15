@@ -107,3 +107,18 @@ export function parseFaqs(text?: string): Faq[] {
     })
     .filter((f) => f.question && f.answer.length > 0);
 }
+
+/**
+ * Fit text into a search snippet: whole sentences up to `max` characters,
+ * or the first sentence cut at a word boundary with an ellipsis.
+ */
+export function snippet(text: string, max = 160): string {
+  const sentences = text.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [text];
+  let out = "";
+  for (const s of sentences) {
+    if ((out + s).trim().length > max) break;
+    out += s;
+  }
+  if (out.trim()) return out.trim();
+  return text.slice(0, max - 1).replace(/\s+\S*$/, "") + "…";
+}
