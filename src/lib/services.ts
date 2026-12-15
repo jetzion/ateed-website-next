@@ -3,7 +3,8 @@ export interface Service {
     title?: string;
     cardText?: string;
     modalContent?: string;
-    faqs?: string;
+    // Contentful field ID is "faQs" (generated from the name "FAQs").
+    faQs?: string;
     image?: {
       fields?: {
         title?: string;
@@ -86,7 +87,7 @@ export interface Faq {
 }
 
 /**
- * Parse the `faqs` field (Contentful long text, markdown editor). Each FAQ
+ * Parse the `faQs` field (Contentful long text, markdown editor). Each FAQ
  * starts with a "## Question" line; the lines below it, split on blank
  * lines, are the answer's paragraphs.
  */

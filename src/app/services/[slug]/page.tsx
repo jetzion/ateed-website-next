@@ -78,7 +78,7 @@ export default async function ServicePage({
   const paragraphs = serviceParagraphs(service.fields.modalContent);
   const highlights = serviceHighlights(service.fields.modalContent);
   const others = services.filter((_, i) => i !== index);
-  const faqs = parseFaqs(service.fields.faqs);
+  const faqs = parseFaqs(service.fields.faQs);
 
   return (
     <>
