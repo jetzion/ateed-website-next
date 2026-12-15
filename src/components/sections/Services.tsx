@@ -98,8 +98,14 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
 
   return (
     <article
-      className="service-card group relative bg-white rounded-lg border border-black/[0.06] shadow-[0_1px_2px_rgba(28,25,23,0.04),0_4px_16px_rgba(28,25,23,0.06)] p-5 lg:p-7 flex flex-col md:grid md:grid-rows-subgrid md:row-span-2 md:gap-0 transition-[box-shadow,translate] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_2px_4px_rgba(28,25,23,0.04),0_16px_32px_rgba(28,25,23,0.10)] has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-offset-4 has-[a:focus-visible]:ring-offset-bg-cream has-[a:focus-visible]:ring-[var(--card-accent)]"
-      style={{ "--card-accent": accent.text } as React.CSSProperties}
+      className="service-card group relative bg-white rounded-lg border border-black/[0.06] border-t-[3px] shadow-[0_1px_2px_rgba(28,25,23,0.04),0_4px_16px_rgba(28,25,23,0.06)] p-5 lg:p-7 flex flex-col md:grid md:grid-rows-subgrid md:row-span-2 md:gap-0 transition-[box-shadow,translate] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_2px_4px_rgba(28,25,23,0.04),0_16px_32px_rgba(28,25,23,0.10)] has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-offset-4 has-[a:focus-visible]:ring-offset-bg-cream has-[a:focus-visible]:ring-[var(--card-accent)]"
+      // Top line in the card's color, like the Sectors we serve cards.
+      style={
+        {
+          "--card-accent": accent.text,
+          borderTopColor: accent.dot,
+        } as React.CSSProperties
+      }
     >
       {/* Title and tagline span the full width */}
       <div className="mb-5">
