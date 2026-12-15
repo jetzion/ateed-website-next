@@ -50,16 +50,16 @@ export function Services({ data }: ServicesProps) {
   if (!data || data.length === 0) return null;
 
   return (
-    <section id="services" className="relative py-24 lg:py-32 bg-bg-cream">
+    <section id="services" className="relative pt-20 pb-28 lg:pt-24 lg:pb-32 bg-bg-cream">
       <div className="container mx-auto px-4 lg:px-8">
         <FadeIn>
           <SectionHeading eyebrow="What We Do">Services</SectionHeading>
         </FadeIn>
 
-        {/* Open two-column list of services, separated by hairlines */}
+        {/* Two-column grid of service cards */}
         <div
           ref={cardsRef}
-          className="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 border-b border-black/10"
+          className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6"
         >
           {data.map((service, index) => (
             <ServiceCard key={service.sys.id} service={service} index={index} />
@@ -68,7 +68,7 @@ export function Services({ data }: ServicesProps) {
 
         {/* CTA always below the grid — stable regardless of service count */}
         <FadeIn delay={0.3}>
-          <div className="mt-14 text-center">
+          <div className="mt-12 text-center">
             <p className="text-text-secondary mb-5">Have a project in mind?</p>
             <Button variant="primary" href="/contact">
               Book a Free Consultation
@@ -89,15 +89,16 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
   const image = service.fields.image?.fields;
   // Image is at most ~640px wide (phones/tablets); 1200px covers 2x.
   const imageUrl = contentfulImageUrl(image?.file?.url, 1200);
-  const highlights = serviceHighlights(service.fields.modalContent);
+  // The card shows three; the service page lists them all.
+  const highlights = serviceHighlights(service.fields.modalContent).slice(0, 3);
 
   return (
     <article
-      className="service-card group relative border-t border-black/10 py-8 lg:py-10 flex flex-col md:grid md:grid-rows-subgrid md:row-span-2 md:gap-0 rounded-sm has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-offset-4 has-[a:focus-visible]:ring-offset-bg-cream has-[a:focus-visible]:ring-[var(--card-accent)]"
+      className="service-card group relative bg-white rounded-lg border border-black/[0.06] shadow-[0_1px_2px_rgba(28,25,23,0.04),0_4px_16px_rgba(28,25,23,0.06)] p-5 lg:p-7 flex flex-col md:grid md:grid-rows-subgrid md:row-span-2 md:gap-0 transition-[box-shadow,translate] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_2px_4px_rgba(28,25,23,0.04),0_16px_32px_rgba(28,25,23,0.10)] has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-offset-4 has-[a:focus-visible]:ring-offset-bg-cream has-[a:focus-visible]:ring-[var(--card-accent)]"
       style={{ "--card-accent": accent.text } as React.CSSProperties}
     >
       {/* Title and tagline span the full width */}
-      <div className="mb-6">
+      <div className="mb-5">
         {/* Heading + accent line wrapper — line expands to heading width on hover */}
         <div className="w-fit mb-3">
           <h3 className="font-serif heading-sm font-normal text-text-primary transition-colors duration-300 group-hover:text-[var(--card-accent)]">
@@ -121,15 +122,15 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
       </div>
 
       {/* Image beside the bullets on desktop, stacked above them otherwise */}
-      <div className="flex-1 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-8">
+      <div className="flex-1 lg:grid lg:grid-cols-2 lg:gap-6">
         {imageUrl && (
-          <div className="relative aspect-[5/2] lg:aspect-[4/3] mb-6 lg:mb-0 rounded-md overflow-hidden bg-bg-dark-secondary">
+          <div className="relative aspect-[2/1] self-start mb-5 lg:mb-0 rounded-md overflow-hidden bg-bg-dark-secondary">
             <Image
               src={imageUrl}
               alt={image?.description || image?.title || title}
               fill
               className="object-cover saturate-[0.8] transition-[transform,filter] duration-700 ease-out group-hover:scale-105 group-hover:saturate-100"
-              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 20vw"
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
             />
           </div>
         )}
@@ -152,7 +153,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
 
           {/* Visual cue only; the title link carries the accessible name */}
           <span
-            className="mt-auto pt-5 self-start inline-flex items-center gap-1.5 text-[0.8rem] font-medium transition-transform duration-300 group-hover:translate-x-0.5"
+            className="mt-auto pt-4 self-start inline-flex items-center gap-1.5 text-[0.8rem] font-medium transition-transform duration-300 group-hover:translate-x-0.5"
             style={{ color: accent.text }}
             aria-hidden="true"
           >
