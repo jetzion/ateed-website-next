@@ -178,10 +178,10 @@ export default async function ServicePage({
           </nav>
 
           {/*
-            Desktop: header and text on the left, image on the right from the
-            title down. Phones: header, image, then text (DOM order).
+            Desktop: header beside the image, then Overview beside What we
+            offer. Phones: header, image, Overview, offer (DOM order).
           */}
-          <div className="grid gap-10 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-12 items-start">
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-20 items-start">
             <header>
               <h1 className="font-serif heading-xl font-normal text-text-primary text-balance">
                 {title}
@@ -201,7 +201,7 @@ export default async function ServicePage({
             </header>
 
             {imageUrl && (
-              <div className="relative aspect-[2/1] rounded-lg overflow-hidden lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-28">
+              <div className="relative aspect-[2/1] rounded-lg overflow-hidden lg:self-center">
                 <Image
                   src={imageUrl}
                   alt={image?.description?.trim() || image?.title || title}
@@ -213,46 +213,44 @@ export default async function ServicePage({
               </div>
             )}
 
-            <div className="space-y-12 lg:col-start-1">
+            <section>
+              <h2 className="font-serif heading-md font-normal text-text-primary mb-6">
+                Overview
+              </h2>
+              <div className="space-y-5 max-w-[65ch]">
+                {paragraphs.map((p) => (
+                  <p
+                    key={p}
+                    className="text-text-secondary text-lg leading-relaxed"
+                  >
+                    {renderInline(p)}
+                  </p>
+                ))}
+              </div>
+            </section>
+
+            {highlights.length > 0 && (
               <section>
                 <h2 className="font-serif heading-md font-normal text-text-primary mb-6">
-                  Overview
+                  What we offer
                 </h2>
-                <div className="space-y-5 max-w-[65ch]">
-                  {paragraphs.map((p) => (
-                    <p
-                      key={p}
-                      className="text-text-secondary text-lg leading-relaxed"
+                <ul className="divide-y divide-black/10 border-y border-black/10">
+                  {highlights.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 py-3.5 text-text-primary"
                     >
-                      {renderInline(p)}
-                    </p>
+                      <span
+                        className="size-2 shrink-0 rounded-full mt-[0.55em]"
+                        style={{ backgroundColor: accent.dot }}
+                        aria-hidden="true"
+                      />
+                      {renderInline(item)}
+                    </li>
                   ))}
-                </div>
+                </ul>
               </section>
-
-              {highlights.length > 0 && (
-                <section>
-                  <h2 className="font-serif heading-md font-normal text-text-primary mb-6">
-                    What we offer
-                  </h2>
-                  <ul className="divide-y divide-black/10 border-y border-black/10">
-                    {highlights.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-3 py-3.5 text-text-primary"
-                      >
-                        <span
-                          className="size-2 shrink-0 rounded-full mt-[0.55em]"
-                          style={{ backgroundColor: accent.dot }}
-                          aria-hidden="true"
-                        />
-                        {renderInline(item)}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
-            </div>
+            )}
           </div>
 
           {faqs.length > 0 && (
