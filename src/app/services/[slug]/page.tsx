@@ -187,7 +187,7 @@ export default async function ServicePage({
           </header>
 
           {imageUrl && (
-            <div className="relative aspect-[2/1] rounded-lg overflow-hidden bg-bg-dark-secondary mb-14 lg:mb-20">
+            <div className="relative aspect-[2/1] rounded-lg overflow-hidden mb-14 lg:mb-20">
               <Image
                 src={imageUrl}
                 alt={image?.description || image?.title || title}

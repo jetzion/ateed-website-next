@@ -124,7 +124,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
       {/* Image beside the bullets on desktop, stacked above them otherwise */}
       <div className="flex-1 lg:grid lg:grid-cols-2 lg:gap-6">
         {imageUrl && (
-          <div className="relative aspect-[2/1] self-start mb-5 lg:mb-0 rounded-md overflow-hidden bg-bg-dark-secondary">
+          <div className="relative aspect-[2/1] self-start mb-5 lg:mb-0 rounded-md overflow-hidden">
             <Image
               src={imageUrl}
               alt={image?.description || image?.title || title}
