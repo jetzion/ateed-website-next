@@ -10,6 +10,7 @@ import { MobileMenu } from "./MobileMenu";
 
 const navLinks = [
   { href: "/", label: "Home" },
+  { href: "/#services", label: "Services" },
   { href: "/about", label: "About Us" },
   { href: "/blog", label: "Blog" },
 ];
@@ -48,6 +49,7 @@ export function Navbar() {
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
+    if (href === "/#services") return pathname.startsWith("/services");
     return pathname.startsWith(href);
   };
 
