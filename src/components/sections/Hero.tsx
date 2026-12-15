@@ -20,6 +20,8 @@ interface HeroProps {
   data?: {
     fields?: {
       heading?: string;
+      /** Contentful "Sub Heading" field. */
+      description?: string;
       introText?: string;
       heroImage?: {
         fields?: {
@@ -271,6 +273,14 @@ export function Hero({ data }: HeroProps) {
             >
               {data?.fields?.heading || DEFAULT_HEADING}
             </TextReveal>
+
+            {data?.fields?.description && (
+              <FadeIn delay={0.5}>
+                <p className="font-serif text-xl md:text-2xl text-accent mb-4">
+                  {data.fields.description}
+                </p>
+              </FadeIn>
+            )}
 
             <FadeIn delay={0.6}>
               <p className="text-lg md:text-xl text-text-secondary leading-relaxed mb-8">
