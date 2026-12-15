@@ -139,10 +139,11 @@ export default async function HomePage() {
       />
 
       <Hero data={heroSection?.[0]} />
-      <Mission data={mission?.[0]} />
+      {/* What we do, proof, fit, why us, then the technical detail. */}
       <Services data={services ?? []} />
-      <Industries data={industries ?? []} />
       <CaseStudies data={caseStudies ?? []} />
+      <Industries data={industries ?? []} />
+      <Mission data={mission?.[0]} />
       <TechStack data={techStack ?? []} />
       <HomeCTA />
     </>
