@@ -677,7 +677,7 @@ export function Hero({ data }: HeroProps) {
         </div>
       </div>
 
-      <ScrollCue targetId="mission" />
+      <ScrollCue targetId="services" />
     </section>
   );
 }

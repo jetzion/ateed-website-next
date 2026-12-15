@@ -67,7 +67,7 @@ export function Industries({ data }: IndustriesProps) {
   if (!data || data.length === 0) return null;
 
   return (
-    <section className="relative py-24 lg:py-32 bg-bg-blue">
+    <section className="relative py-24 lg:py-32 bg-bg-cream">
       <div className="container mx-auto px-4 lg:px-8">
         <FadeIn>
           <SectionHeading eyebrow="Industries">

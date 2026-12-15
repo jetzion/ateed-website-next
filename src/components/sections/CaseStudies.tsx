@@ -124,7 +124,7 @@ export function CaseStudies({ data }: CaseStudiesProps) {
   const quote = cleanQuote(study.fields.clientFeedback);
 
   return (
-    <section className="relative py-24 lg:py-32 bg-bg-cream">
+    <section className="relative py-24 lg:py-32 bg-bg-primary">
       <div className="container mx-auto px-4 lg:px-8">
         <FadeIn>
           <SectionHeading eyebrow="Case Studies">Selected work</SectionHeading>
