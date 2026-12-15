@@ -7,7 +7,6 @@ import { useGSAP, gsap } from "@/hooks/useGSAP";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { Button } from "@/components/ui/Button";
-import { ScrollCue } from "@/components/ui/ScrollCue";
 import { contentfulImageUrl } from "@/lib/contentfulImage";
 import { renderInline } from "@/lib/inline";
 import {
@@ -53,7 +52,7 @@ export function Services({ data }: ServicesProps) {
   return (
     <section
       id="services"
-      className="relative pt-20 pb-28 lg:pt-24 lg:pb-32 bg-bg-cream"
+      className="relative py-20 lg:py-24 bg-bg-cream"
     >
       <div className="container mx-auto px-4 lg:px-8">
         <FadeIn>
@@ -80,7 +79,6 @@ export function Services({ data }: ServicesProps) {
           </div>
         </FadeIn>
       </div>
-      <ScrollCue className="bottom-6" />
     </section>
   );
 }

@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { useGSAP, gsap } from "@/hooks/useGSAP";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FadeIn } from "@/components/animations/FadeIn";
-import { ScrollCue } from "@/components/ui/ScrollCue";
 
 // Per-category accent colors
 const CATEGORY_COLORS: Record<string, string> = {
@@ -216,7 +215,6 @@ export function TechStack({ data }: TechStackProps) {
           })}
         </div>
       </div>
-      <ScrollCue className="bottom-6" />
     </section>
   );
 }

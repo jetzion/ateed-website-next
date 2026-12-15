@@ -4,7 +4,6 @@ import { useRef, useState, useCallback } from "react";
 import { useGSAP, gsap } from "@/hooks/useGSAP";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FadeIn } from "@/components/animations/FadeIn";
-import { ScrollCue } from "@/components/ui/ScrollCue";
 
 // Industry accent colors — matches the palette used across the site
 const INDUSTRY_COLORS: Record<string, string> = {
@@ -290,7 +289,6 @@ export function CaseStudies({ data }: CaseStudiesProps) {
           )}
         </div>
       </div>
-      <ScrollCue className="bottom-6" />
     </section>
   );
 }
