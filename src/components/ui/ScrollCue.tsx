@@ -5,18 +5,20 @@ import { useEffect, useState } from "react";
 interface ScrollCueProps {
   /** Id of the section to scroll to, without the "#". */
   targetId: string;
+  /** Extra wrapper classes, e.g. to hide the cue on small screens. */
+  className?: string;
 }
 
 /** Scroll distance (px) after which the cue has done its job and fades out. */
 const HIDE_AFTER = 40;
 
 /**
- * Animated "Scroll" label with two chevrons, floating at the bottom center of
- * the screen on a page's first view. It takes no layout space and fades out
- * once the visitor scrolls. A plain anchor, so it works without JS.
+ * Animated "Scroll" label with two chevrons at the bottom center of its
+ * (positioned) hero section. It takes no layout space and fades out once the
+ * visitor scrolls. A plain anchor, so it works without JS.
  * Animation lives in globals.css.
  */
-export function ScrollCue({ targetId }: ScrollCueProps) {
+export function ScrollCue({ targetId, className = "" }: ScrollCueProps) {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
@@ -28,9 +30,9 @@ export function ScrollCue({ targetId }: ScrollCueProps) {
 
   return (
     <div
-      className={`pointer-events-none fixed inset-x-0 bottom-6 z-30 transition-opacity duration-500 ease-out ${
+      className={`pointer-events-none absolute inset-x-0 bottom-6 z-30 transition-opacity duration-500 ease-out ${
         hidden ? "opacity-0" : "opacity-100"
-      }`}
+      } ${className}`}
     >
       <a
         href={`#${targetId}`}
