@@ -160,30 +160,13 @@ export function Services({ data }: ServicesProps) {
                     open();
                   }
                 }}
-                className={`service-card group border-t border-black/10 py-8 lg:py-10 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-8 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:ring-offset-bg-cream focus-visible:ring-[var(--card-accent)] ${
+                className={`service-card group border-t border-black/10 py-8 lg:py-10 flex flex-col md:grid md:grid-rows-subgrid md:row-span-2 md:gap-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:ring-offset-bg-cream focus-visible:ring-[var(--card-accent)] ${
                   hasModal ? "cursor-pointer" : ""
                 }`}
                 style={{ "--card-accent": color } as React.CSSProperties}
               >
-                {/* Optional Contentful image: short strip when stacked, thumbnail beside the text on desktop */}
-                {imageUrl && (
-                  <div className="relative aspect-[5/2] lg:aspect-[4/3] mb-6 lg:mb-0 rounded-md overflow-hidden bg-bg-dark-secondary">
-                    <Image
-                      src={imageUrl}
-                      alt={
-                        image?.description ||
-                        image?.title ||
-                        service.fields?.title ||
-                        "Service"
-                      }
-                      fill
-                      className="object-cover saturate-[0.8] transition-[transform,filter] duration-700 ease-out group-hover:scale-105 group-hover:saturate-100"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 20vw"
-                    />
-                  </div>
-                )}
-
-                <div className="flex flex-col">
+                {/* Title and tagline span the full width */}
+                <div className="mb-6">
                   {/* Heading + accent line wrapper — line expands to heading width on hover */}
                   <div className="w-fit mb-3">
                     <h3 className="font-serif heading-sm font-normal text-text-primary transition-colors duration-300 group-hover:text-[var(--card-accent)]">
@@ -198,44 +181,66 @@ export function Services({ data }: ServicesProps) {
                   <p className="text-text-secondary text-[0.925rem] leading-relaxed">
                     {service.fields?.cardText}
                   </p>
+                </div>
 
-                  {highlights.length > 0 && (
-                    <ul className="mt-4 space-y-1.5 text-[0.875rem] text-text-primary">
-                      {highlights.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5">
-                          <span
-                            className="size-1.5 shrink-0 rounded-full mt-[0.6em]"
-                            style={{ backgroundColor: color }}
-                            aria-hidden="true"
-                          />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
+                {/* Image beside the bullets on desktop, stacked above them otherwise */}
+                <div className="flex-1 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-8">
+                  {imageUrl && (
+                    <div className="relative aspect-[5/2] lg:aspect-[4/3] mb-6 lg:mb-0 rounded-md overflow-hidden bg-bg-dark-secondary">
+                      <Image
+                        src={imageUrl}
+                        alt={
+                          image?.description ||
+                          image?.title ||
+                          service.fields?.title ||
+                          "Service"
+                        }
+                        fill
+                        className="object-cover saturate-[0.8] transition-[transform,filter] duration-700 ease-out group-hover:scale-105 group-hover:saturate-100"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 20vw"
+                      />
+                    </div>
                   )}
 
-                  {/* Read more affordance — signals the card opens a details dialog */}
-                  {hasModal && (
-                    <span
-                      className="mt-auto pt-5 self-start inline-flex items-center gap-1.5 text-[0.8rem] font-medium transition-transform duration-300 group-hover:translate-x-0.5"
-                      style={{ color }}
-                      aria-hidden="true"
-                    >
-                      Read more
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
+                  <div className="flex flex-col">
+                    {highlights.length > 0 && (
+                      <ul className="space-y-1.5 text-[0.875rem] text-text-primary">
+                        {highlights.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5">
+                            <span
+                              className="size-1.5 shrink-0 rounded-full mt-[0.6em]"
+                              style={{ backgroundColor: color }}
+                              aria-hidden="true"
+                            />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
+                    {/* Read more affordance — signals the card opens a details dialog */}
+                    {hasModal && (
+                      <span
+                        className="mt-auto pt-5 self-start inline-flex items-center gap-1.5 text-[0.8rem] font-medium transition-transform duration-300 group-hover:translate-x-0.5"
+                        style={{ color }}
+                        aria-hidden="true"
                       >
-                        <path d="M5 12h14M13 6l6 6-6 6" />
-                      </svg>
-                    </span>
-                  )}
+                        Read more
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
             );
