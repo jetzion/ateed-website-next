@@ -259,39 +259,12 @@ export default async function ServicePage({
 
           {faqs.length > 0 && (
             <section aria-labelledby="faq-heading" className="mt-20 lg:mt-28">
-              <div className="mb-8 lg:mb-10">
-                <h2
-                  id="faq-heading"
-                  className="font-serif heading-md font-normal text-text-primary mb-4"
-                >
-                  Frequently asked questions
-                </h2>
-                <p className="text-text-secondary leading-relaxed mb-4 max-w-sm">
-                  Don&apos;t see your question? We&apos;re happy to talk it
-                  through.
-                </p>
-                <Link
-                  href="/contact"
-                  className="group inline-flex items-center gap-1.5 font-medium rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-cream"
-                  style={{ color: accent.text }}
-                >
-                  Talk to us
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                    className="transition-transform group-hover:translate-x-0.5"
-                  >
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </Link>
-              </div>
+              <h2
+                id="faq-heading"
+                className="font-serif heading-md font-normal text-text-primary mb-8 lg:mb-10"
+              >
+                Frequently asked questions
+              </h2>
               {/* Two independent columns, so opening one answer never stretches the other. */}
               <div className="grid lg:grid-cols-2 lg:gap-x-16 items-start">
                 {faqColumns.map((column, i) => (
@@ -333,6 +306,33 @@ export default async function ServicePage({
                     ))}
                   </div>
                 ))}
+              </div>
+              <div className="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+                <p className="text-text-secondary leading-relaxed">
+                  Don&apos;t see your question? We&apos;re happy to talk it
+                  through.
+                </p>
+                <Link
+                  href="/contact"
+                  className="group inline-flex items-center gap-1.5 font-medium rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-cream"
+                  style={{ color: accent.text }}
+                >
+                  Talk to us
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    className="transition-transform group-hover:translate-x-0.5"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </Link>
               </div>
             </section>
           )}
