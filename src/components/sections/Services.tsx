@@ -1,12 +1,14 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { useGSAP, gsap } from "@/hooks/useGSAP";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { ScrollCue } from "@/components/ui/ScrollCue";
+import { contentfulImageUrl } from "@/lib/contentfulImage";
 
 // Distinct accent color per service — muted, sophisticated tones
 const SERVICE_COLORS = [
@@ -28,6 +30,13 @@ interface Service {
     cardText?: string;
     modalId?: string;
     modalContent?: string;
+    image?: {
+      fields?: {
+        title?: string;
+        description?: string;
+        file?: { url?: string };
+      };
+    };
   };
   sys: {
     id: string;
@@ -111,7 +120,7 @@ export function Services({ data }: ServicesProps) {
           <SectionHeading eyebrow="What We Do">Services</SectionHeading>
         </FadeIn>
 
-        {/* Grid of numbered service cards: 1 / 2 / 3 columns by breakpoint */}
+        {/* Grid of numbered service cards: 1 / 2 columns by breakpoint */}
         <div
           ref={cardsRef}
           className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5"
@@ -120,6 +129,9 @@ export function Services({ data }: ServicesProps) {
             const color = SERVICE_COLORS[index % SERVICE_COLORS.length];
             const hasModal = Boolean(service.fields?.modalContent);
             const open = () => hasModal && setActiveIndex(index);
+            // Card is at most ~640px wide; 1200px covers 2x screens.
+            const image = service.fields?.image?.fields;
+            const imageUrl = contentfulImageUrl(image?.file?.url, 1200);
             return (
               <div
                 key={service.sys.id}
@@ -138,7 +150,7 @@ export function Services({ data }: ServicesProps) {
                     open();
                   }
                 }}
-                className={`service-card bg-white border border-black/[0.08] border-t-[3px] border-t-[color:var(--card-accent)] p-6 lg:p-8 group transition-all duration-300 rounded-lg shadow-[0_2px_8px_rgba(28,25,23,0.06)] hover:shadow-[0_12px_28px_rgba(28,25,23,0.12)] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--card-accent)] ${
+                className={`service-card bg-white border border-black/[0.08] border-t-[3px] border-t-[color:var(--card-accent)] p-6 lg:p-8 group transition-all duration-300 rounded-lg overflow-hidden shadow-[0_2px_8px_rgba(28,25,23,0.06)] hover:shadow-[0_12px_28px_rgba(28,25,23,0.12)] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--card-accent)] ${
                   hasModal ? "cursor-pointer" : ""
                 }`}
                 style={
@@ -156,6 +168,24 @@ export function Services({ data }: ServicesProps) {
                   e.currentTarget.style.backgroundColor = "";
                 }}
               >
+                {/* Optional Contentful image, full-bleed at the top of the card */}
+                {imageUrl && (
+                  <div className="relative aspect-video -mx-6 -mt-6 lg:-mx-8 lg:-mt-8 mb-5 overflow-hidden">
+                    <Image
+                      src={imageUrl}
+                      alt={
+                        image?.description ||
+                        image?.title ||
+                        service.fields?.title ||
+                        "Service"
+                      }
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                    />
+                  </div>
+                )}
+
                 {/* Large decorative number — tinted with card accent */}
                 <span
                   className="block font-serif text-4xl lg:text-5xl font-normal select-none mb-3 transition-colors duration-500"
