@@ -7,14 +7,10 @@ Ateed Tech is a custom software development company based in Boynton Beach, Flor
 - Free Website Audit: Instant performance, SEO, accessibility, and security analysis for any website at https://www.ateedtech.com/free-audit
 
 ## Services
-- Requirement Definition: Creating comprehensive requirement definitions for custom software development
-- Consulting and Prototyping: Aligning custom software vision with business goals
-- UX/UI Design: Bridging business goals and user needs through intuitive design
-- Web Development: Fully custom websites built from the ground up
-- Mobile App Development: End-to-end iOS, Android, and cross-platform app development
-- Enterprise Software Solutions: Custom enterprise software that streamlines operations
-- API and System Integration: Seamlessly connecting disparate systems and applications
-- AI/ML and Data Engineering: Generative AI, machine learning, and data engineering solutions
+- AI & Business Automation: AI agents and intelligent assistants, workflow automation, business process optimization, AI-powered document processing, and system and data integrations. https://www.ateedtech.com/services/ai-business-automation
+- Custom Software & Applications: Custom web applications, mobile applications, customer and employee portals, business management systems, and API and third-party integrations. https://www.ateedtech.com/services/custom-software-applications
+- Website Development & Optimization: Professional website design, website redesign and modernization, e-commerce development, performance optimization, and ongoing maintenance. https://www.ateedtech.com/services/website-development-optimization
+- SEO & Digital Marketing: Search engine optimization, local SEO, content strategy, social media marketing, and email marketing. https://www.ateedtech.com/services/seo-digital-marketing
 
 ## Industries We Serve
 - Retail: Elevating customer experiences and streamlining operations
