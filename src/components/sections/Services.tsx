@@ -10,17 +10,17 @@ import { Modal } from "@/components/ui/Modal";
 import { ScrollCue } from "@/components/ui/ScrollCue";
 import { contentfulImageUrl } from "@/lib/contentfulImage";
 
-// Distinct accent color per service — muted, sophisticated tones
+// Accent color per card position (order is set in Contentful).
 const SERVICE_COLORS = [
-  "#3B8DD6", // 01 Requirements — primary blue
-  "#0891B2", // 02 Consulting — cyan
-  "#7C3AED", // 03 UX/UI — violet
-  "#059669", // 04 Web Dev — emerald
-  "#D97706", // 05 Mobile — amber
-  "#4F46E5", // 06 Enterprise — indigo
-  "#0D9488", // 07 API Integration — teal
-  "#DB2777", // 08 AI/ML — pink
-  "#E8762D", // 09 Digital Marketing — orange
+  "#3B8DD6", // 01 — primary blue
+  "#E8762D", // 02 — orange
+  "#7C3AED", // 03 — violet
+  "#059669", // 04 — emerald
+  "#D97706", // 05 — amber
+  "#4F46E5", // 06 — indigo
+  "#0D9488", // 07 — teal
+  "#DB2777", // 08 — pink
+  "#0891B2", // 09 — cyan
   "#6366F1", // 10 — slate indigo
 ];
 
@@ -65,6 +65,12 @@ function toBlocks(text?: string): Block[] {
       }
       return { type: "p", text: b.replace(/\s+/g, " ") };
     });
+}
+
+/** First three items of the modal's first bullet list, shown on the card. */
+function cardHighlights(text?: string): string[] {
+  const list = toBlocks(text).find((b) => b.type === "ul");
+  return list?.type === "ul" ? list.items.slice(0, 3) : [];
 }
 
 interface ServicesProps {
@@ -132,6 +138,7 @@ export function Services({ data }: ServicesProps) {
             // Card is at most ~640px wide; 1200px covers 2x screens.
             const image = service.fields?.image?.fields;
             const imageUrl = contentfulImageUrl(image?.file?.url, 1200);
+            const highlights = cardHighlights(service.fields?.modalContent);
             return (
               <div
                 key={service.sys.id}
@@ -150,7 +157,7 @@ export function Services({ data }: ServicesProps) {
                     open();
                   }
                 }}
-                className={`service-card bg-white border border-black/[0.08] border-t-[3px] border-t-[color:var(--card-accent)] p-6 lg:p-8 group transition-all duration-300 rounded-lg overflow-hidden shadow-[0_2px_8px_rgba(28,25,23,0.06)] hover:shadow-[0_12px_28px_rgba(28,25,23,0.12)] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--card-accent)] ${
+                className={`service-card bg-white border border-black/[0.08] flex flex-col p-6 lg:p-8 group transition-all duration-300 rounded-lg overflow-hidden shadow-[0_2px_8px_rgba(28,25,23,0.06)] hover:shadow-[0_12px_28px_rgba(28,25,23,0.12)] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--card-accent)] ${
                   hasModal ? "cursor-pointer" : ""
                 }`}
                 style={
@@ -170,7 +177,7 @@ export function Services({ data }: ServicesProps) {
               >
                 {/* Optional Contentful image, full-bleed at the top of the card */}
                 {imageUrl && (
-                  <div className="relative aspect-video -mx-6 -mt-6 lg:-mx-8 lg:-mt-8 mb-5 overflow-hidden">
+                  <div className="relative aspect-[2/1] -mx-6 -mt-6 lg:-mx-8 lg:-mt-8 mb-6 overflow-hidden bg-bg-dark-secondary">
                     <Image
                       src={imageUrl}
                       alt={
@@ -180,19 +187,11 @@ export function Services({ data }: ServicesProps) {
                         "Service"
                       }
                       fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="object-cover object-top saturate-[0.8] transition-[transform,filter] duration-700 ease-out group-hover:scale-105 group-hover:saturate-100"
                       sizes="(max-width: 768px) 100vw, 50vw"
                     />
                   </div>
                 )}
-
-                {/* Large decorative number — tinted with card accent */}
-                <span
-                  className="block font-serif text-4xl lg:text-5xl font-normal select-none mb-3 transition-colors duration-500"
-                  style={{ color: `${color}33` }}
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
 
                 {/* Heading + accent line wrapper — line expands to heading width on hover */}
                 <div className="w-fit mb-3">
@@ -209,10 +208,25 @@ export function Services({ data }: ServicesProps) {
                   {service.fields?.cardText}
                 </p>
 
+                {highlights.length > 0 && (
+                  <ul className="mt-4 space-y-1.5 text-[0.875rem] text-text-primary">
+                    {highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <span
+                          className="size-1.5 shrink-0 rounded-full mt-[0.6em]"
+                          style={{ backgroundColor: color }}
+                          aria-hidden="true"
+                        />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
                 {/* Read more affordance — signals the card opens a details dialog */}
                 {hasModal && (
                   <span
-                    className="mt-4 inline-flex items-center gap-1.5 text-[0.8rem] font-medium transition-transform duration-300 group-hover:translate-x-0.5"
+                    className="mt-auto pt-5 self-start inline-flex items-center gap-1.5 text-[0.8rem] font-medium transition-transform duration-300 group-hover:translate-x-0.5"
                     style={{ color }}
                     aria-hidden="true"
                   >
