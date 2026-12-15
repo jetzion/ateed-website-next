@@ -61,7 +61,10 @@ function toBlocks(text?: string): Block[] {
     .map((b): Block => {
       const lines = b.split("\n").filter((l) => l.trim());
       if (lines.every((l) => LIST_ITEM.test(l))) {
-        return { type: "ul", items: lines.map((l) => l.replace(LIST_ITEM, "").trim()) };
+        return {
+          type: "ul",
+          items: lines.map((l) => l.replace(LIST_ITEM, "").trim()),
+        };
       }
       return { type: "p", text: b.replace(/\s+/g, " ") };
     });
@@ -126,16 +129,16 @@ export function Services({ data }: ServicesProps) {
           <SectionHeading eyebrow="What We Do">Services</SectionHeading>
         </FadeIn>
 
-        {/* Grid of numbered service cards: 1 / 2 columns by breakpoint */}
+        {/* Open two-column list of services, separated by hairlines */}
         <div
           ref={cardsRef}
-          className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5"
+          className="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 border-b border-black/10"
         >
           {data.map((service, index) => {
             const color = SERVICE_COLORS[index % SERVICE_COLORS.length];
             const hasModal = Boolean(service.fields?.modalContent);
             const open = () => hasModal && setActiveIndex(index);
-            // Card is at most ~640px wide; 1200px covers 2x screens.
+            // Image is at most ~640px wide (phones/tablets); 1200px covers 2x.
             const image = service.fields?.image?.fields;
             const imageUrl = contentfulImageUrl(image?.file?.url, 1200);
             const highlights = cardHighlights(service.fields?.modalContent);
@@ -157,27 +160,14 @@ export function Services({ data }: ServicesProps) {
                     open();
                   }
                 }}
-                className={`service-card bg-white border border-black/[0.08] flex flex-col p-6 lg:p-8 group transition-all duration-300 rounded-lg overflow-hidden shadow-[0_2px_8px_rgba(28,25,23,0.06)] hover:shadow-[0_12px_28px_rgba(28,25,23,0.12)] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--card-accent)] ${
+                className={`service-card group border-t border-black/10 py-8 lg:py-10 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-8 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:ring-offset-bg-cream focus-visible:ring-[var(--card-accent)] ${
                   hasModal ? "cursor-pointer" : ""
                 }`}
-                style={
-                  {
-                    // CSS custom property for this card's accent
-                    "--card-accent": color,
-                    "--card-accent-bg": `${color}08`,
-                    "--card-accent-bg-hover": `${color}0D`,
-                  } as React.CSSProperties
-                }
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = `${color}0A`;
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = "";
-                }}
+                style={{ "--card-accent": color } as React.CSSProperties}
               >
-                {/* Optional Contentful image, full-bleed at the top of the card */}
+                {/* Optional Contentful image: short strip when stacked, thumbnail beside the text on desktop */}
                 {imageUrl && (
-                  <div className="relative aspect-[2/1] -mx-6 -mt-6 lg:-mx-8 lg:-mt-8 mb-6 overflow-hidden bg-bg-dark-secondary">
+                  <div className="relative aspect-[5/2] lg:aspect-[4/3] mb-6 lg:mb-0 rounded-md overflow-hidden bg-bg-dark-secondary">
                     <Image
                       src={imageUrl}
                       alt={
@@ -187,64 +177,66 @@ export function Services({ data }: ServicesProps) {
                         "Service"
                       }
                       fill
-                      className="object-cover object-top saturate-[0.8] transition-[transform,filter] duration-700 ease-out group-hover:scale-105 group-hover:saturate-100"
-                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover saturate-[0.8] transition-[transform,filter] duration-700 ease-out group-hover:scale-105 group-hover:saturate-100"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 20vw"
                     />
                   </div>
                 )}
 
-                {/* Heading + accent line wrapper — line expands to heading width on hover */}
-                <div className="w-fit mb-3">
-                  <h3 className="font-serif heading-sm font-normal text-text-primary transition-colors duration-300 group-hover:text-[var(--card-accent)]">
-                    {service.fields?.title}
-                  </h3>
-                  <div
-                    className="w-8 h-[2px] rounded-full group-hover:w-full transition-all duration-500 mt-2"
-                    style={{ backgroundColor: color }}
-                  />
-                </div>
+                <div className="flex flex-col">
+                  {/* Heading + accent line wrapper — line expands to heading width on hover */}
+                  <div className="w-fit mb-3">
+                    <h3 className="font-serif heading-sm font-normal text-text-primary transition-colors duration-300 group-hover:text-[var(--card-accent)]">
+                      {service.fields?.title}
+                    </h3>
+                    <div
+                      className="w-8 h-[2px] rounded-full group-hover:w-full transition-all duration-500 mt-2"
+                      style={{ backgroundColor: color }}
+                    />
+                  </div>
 
-                <p className="text-text-secondary text-[0.925rem] leading-relaxed">
-                  {service.fields?.cardText}
-                </p>
+                  <p className="text-text-secondary text-[0.925rem] leading-relaxed">
+                    {service.fields?.cardText}
+                  </p>
 
-                {highlights.length > 0 && (
-                  <ul className="mt-4 space-y-1.5 text-[0.875rem] text-text-primary">
-                    {highlights.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <span
-                          className="size-1.5 shrink-0 rounded-full mt-[0.6em]"
-                          style={{ backgroundColor: color }}
-                          aria-hidden="true"
-                        />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                  {highlights.length > 0 && (
+                    <ul className="mt-4 space-y-1.5 text-[0.875rem] text-text-primary">
+                      {highlights.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5">
+                          <span
+                            className="size-1.5 shrink-0 rounded-full mt-[0.6em]"
+                            style={{ backgroundColor: color }}
+                            aria-hidden="true"
+                          />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
 
-                {/* Read more affordance — signals the card opens a details dialog */}
-                {hasModal && (
-                  <span
-                    className="mt-auto pt-5 self-start inline-flex items-center gap-1.5 text-[0.8rem] font-medium transition-transform duration-300 group-hover:translate-x-0.5"
-                    style={{ color }}
-                    aria-hidden="true"
-                  >
-                    Read more
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                  {/* Read more affordance — signals the card opens a details dialog */}
+                  {hasModal && (
+                    <span
+                      className="mt-auto pt-5 self-start inline-flex items-center gap-1.5 text-[0.8rem] font-medium transition-transform duration-300 group-hover:translate-x-0.5"
+                      style={{ color }}
+                      aria-hidden="true"
                     >
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </span>
-                )}
+                      Read more
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </span>
+                  )}
+                </div>
               </div>
             );
           })}
