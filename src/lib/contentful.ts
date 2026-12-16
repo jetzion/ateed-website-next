@@ -73,7 +73,7 @@ export async function getIndustries() {
 
 export async function getCaseStudies() {
   const response = await getEntries("caseStudies", {
-    order: ["sys.createdAt"],
+    order: ["fields.order", "sys.createdAt"],
     include: 2,
   });
   return response.items;

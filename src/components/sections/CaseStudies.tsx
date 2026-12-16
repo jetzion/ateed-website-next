@@ -243,27 +243,32 @@ export function CaseStudies({ data }: CaseStudiesProps) {
 
             {/* Client testimonial */}
             {quote && (
-              <div
-                className="relative rounded-lg p-5 md:p-6"
-                style={{ backgroundColor: `${accent}0A` }}
-              >
-                {/* Large decorative quote mark */}
-                <span
-                  className="absolute -top-2 left-2 font-serif text-[4rem] leading-none select-none pointer-events-none"
-                  style={{ color: `${accent}26` }}
+              <figure>
+                <figcaption className="text-[0.65rem] font-semibold tracking-[0.18em] uppercase text-text-tertiary mb-5">
+                  Client Feedback
+                </figcaption>
+                <div
+                  className="relative rounded-lg p-5 md:p-6"
+                  style={{ backgroundColor: `${accent}0A` }}
                 >
-                  &ldquo;
-                </span>
-                <blockquote className="relative pl-5">
-                  <div
-                    className="absolute left-0 top-1 bottom-1 w-[2px] rounded-full"
-                    style={{ backgroundColor: accent }}
-                  />
-                  <p className="text-text-secondary italic text-[0.95rem] md:text-lg leading-relaxed">
-                    {quote}
-                  </p>
-                </blockquote>
-              </div>
+                  {/* Large decorative quote mark */}
+                  <span
+                    className="absolute -top-2 left-2 font-serif text-[4rem] leading-none select-none pointer-events-none"
+                    style={{ color: `${accent}26` }}
+                  >
+                    &ldquo;
+                  </span>
+                  <blockquote className="relative pl-5">
+                    <div
+                      className="absolute left-0 top-1 bottom-1 w-[2px] rounded-full"
+                      style={{ backgroundColor: accent }}
+                    />
+                    <p className="text-text-secondary italic text-[0.95rem] md:text-lg leading-relaxed">
+                      {quote}
+                    </p>
+                  </blockquote>
+                </div>
+              </figure>
             )}
           </div>
 
