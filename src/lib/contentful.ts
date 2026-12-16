@@ -154,6 +154,30 @@ export async function getTeamMembers() {
 }
 
 // Core values
+/** Editable About page text: SEO title/description and section headings. */
+export interface AboutPageFields {
+  seoTitle?: string;
+  seoDescription?: string;
+  valuesEyebrow?: string;
+  valuesHeading?: string;
+  teamEyebrow?: string;
+  teamHeading?: string;
+  stackEyebrow?: string;
+  stackHeading?: string;
+}
+
+/**
+ * The single About Page entry's text fields. Non-text values are dropped, so
+ * a field created with the wrong type falls back to the default wording.
+ */
+export async function getAboutPage(): Promise<AboutPageFields> {
+  const response = await getEntries("aboutPage", { limit: 1 });
+  const fields = response.items[0]?.fields ?? {};
+  return Object.fromEntries(
+    Object.entries(fields).filter(([, value]) => typeof value === "string"),
+  ) as AboutPageFields;
+}
+
 export async function getCoreValues() {
   const response = await getEntries("coreValues", {
     order: ["sys.createdAt"],

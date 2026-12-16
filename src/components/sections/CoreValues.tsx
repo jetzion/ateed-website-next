@@ -21,17 +21,21 @@ interface CoreValue {
 }
 
 interface CoreValuesProps {
+  eyebrow?: string;
+  heading?: string;
   data: CoreValue[];
 }
 
 /** Values as rows: title on the left, what it means on the right. */
-export function CoreValues({ data }: CoreValuesProps) {
+export function CoreValues({ data, eyebrow, heading }: CoreValuesProps) {
   if (!data || data.length === 0) return null;
 
   return (
     <section className="py-20 lg:py-24 bg-bg-primary">
       <div className="container mx-auto px-4 lg:px-8">
-        <SectionHeading eyebrow="Our Values">What drives us</SectionHeading>
+        <SectionHeading eyebrow={eyebrow || "Our Values"}>
+          {heading || "What drives us"}
+        </SectionHeading>
 
         <dl className="divide-y divide-black/10 border-y border-black/10">
           {data.map((value, index) => (

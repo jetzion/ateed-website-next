@@ -5,6 +5,7 @@ import {
   getTeamMembers,
   getCoreValues,
   getTechnologyStack,
+  getAboutPage,
 } from "@/lib/contentful";
 import { PageHero } from "@/components/sections/PageHero";
 import { Mission } from "@/components/sections/Mission";
@@ -20,24 +21,29 @@ interface HeroFields {
   heroImage?: { fields?: { file?: { url?: string } } };
 }
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    "Learn about Ateed Tech - your dedicated technology partner committed to bringing your unique visions to life through custom software development.",
-  alternates: { canonical: "/about" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getAboutPage();
+  return {
+    title: page.seoTitle || "About Us",
+    description:
+      page.seoDescription ||
+      "Learn about Ateed Tech - your dedicated technology partner committed to bringing your unique visions to life through custom software development.",
+    alternates: { canonical: "/about" },
+  };
+}
 
 export const dynamic = "force-static";
 export const revalidate = 3600;
 
 export default async function AboutPage() {
-  const [heroData, missionData, teamData, valuesData, stackData] =
+  const [heroData, missionData, teamData, valuesData, stackData, page] =
     await Promise.all([
       getHeroSection("AboutUs"),
       getMission("About"),
       getTeamMembers(),
       getCoreValues(),
       getTechnologyStack(),
+      getAboutPage(),
     ]);
 
   const hero = heroData[0] as unknown as
@@ -70,6 +76,8 @@ export default async function AboutPage() {
 
       {valuesData && valuesData.length > 0 && (
         <CoreValues
+          eyebrow={page.valuesEyebrow}
+          heading={page.valuesHeading}
           data={
             valuesData as unknown as React.ComponentProps<
               typeof CoreValues
@@ -80,6 +88,8 @@ export default async function AboutPage() {
 
       {teamData && teamData.length > 0 && (
         <Team
+          eyebrow={page.teamEyebrow}
+          heading={page.teamHeading}
           data={
             teamData as unknown as React.ComponentProps<typeof Team>["data"]
           }
@@ -87,6 +97,8 @@ export default async function AboutPage() {
       )}
 
       <TechStack
+          eyebrow={page.stackEyebrow}
+          heading={page.stackHeading}
         data={
           stackData as unknown as React.ComponentProps<typeof TechStack>["data"]
         }

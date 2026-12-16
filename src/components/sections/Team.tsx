@@ -20,6 +20,8 @@ interface TeamMember {
 }
 
 interface TeamProps {
+  eyebrow?: string;
+  heading?: string;
   data: TeamMember[];
 }
 
@@ -35,7 +37,7 @@ function byRole(a: TeamMember, b: TeamMember) {
 }
 
 /** The team as a compact grid: photo, then name and role below it. */
-export function Team({ data }: TeamProps) {
+export function Team({ data, eyebrow, heading }: TeamProps) {
   if (!data || data.length === 0) return null;
 
   return (
@@ -43,8 +45,8 @@ export function Team({ data }: TeamProps) {
       <div className="hero-grain" />
 
       <div className="container mx-auto px-4 lg:px-8 relative z-10">
-        <SectionHeading eyebrow="Our Team" align="center">
-          The people behind Ateed Tech
+        <SectionHeading eyebrow={eyebrow || "Our Team"} align="center">
+          {heading || "The people behind Ateed Tech"}
         </SectionHeading>
 
         <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6 xl:grid-cols-6">
