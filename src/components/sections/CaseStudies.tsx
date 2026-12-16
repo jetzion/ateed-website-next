@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { contentfulImageUrl } from "@/lib/contentfulImage";
 import {
+  caseStudyImageRatio,
   caseStudyIndustry,
   caseStudyPath,
   caseStudyTitle,
@@ -224,7 +225,10 @@ export function CaseStudies({ data }: CaseStudiesProps) {
                 )}
               </div>
               {imageUrl && (
-                <div className="relative aspect-[3/2] mb-10 lg:mt-16 rounded-md overflow-hidden">
+                <div
+                  className="relative mb-10 lg:mt-16 rounded-md overflow-hidden"
+                  style={{ aspectRatio: caseStudyImageRatio(study) }}
+                >
                   <Image
                     key={study.sys.id}
                     src={imageUrl}

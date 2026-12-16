@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/Button";
 import { renderInline, stripInline } from "@/lib/inline";
 import { serviceAccent, serviceSlug, snippet } from "@/lib/services";
 import {
+  caseStudyImageRatio,
   caseStudyIndustry,
   caseStudyPath,
   caseStudyTitle,
@@ -49,7 +50,9 @@ function imageUrl(study: CaseStudy, width: number) {
 /** Accent of the linked service, so the page matches its service colors. */
 async function accentFor(study: CaseStudy) {
   const services = await getServiceList();
-  const i = services.findIndex((s) => s.sys.id === study.fields.service?.sys.id);
+  const i = services.findIndex(
+    (s) => s.sys.id === study.fields.service?.sys.id,
+  );
   return serviceAccent(Math.max(i, 0));
 }
 
@@ -79,10 +82,21 @@ export async function generateMetadata({
   };
 }
 
-/** A list item; a leading "**Label:**" becomes a bold lead-in. */
+/** A list item: "**Label:** text" becomes a titled entry, else a dotted line. */
 function ListItem({ text, dot }: { text: string; dot: string }) {
+  const lead = text.match(/^\*\*(.+?):?\*\*:?\s*(.*)$/);
+  if (lead) {
+    return (
+      <li className="border-t border-black/10 pt-4">
+        <p className="font-medium text-text-primary mb-1">{lead[1]}</p>
+        <p className="text-text-secondary leading-relaxed">
+          {renderInline(lead[2])}
+        </p>
+      </li>
+    );
+  }
   return (
-    <li className="flex items-start gap-3 py-3.5 text-text-secondary leading-relaxed">
+    <li className="flex items-start gap-3 text-text-secondary leading-relaxed">
       <span
         className="size-2 shrink-0 rounded-full mt-[0.6em]"
         style={{ backgroundColor: dot }}
@@ -132,8 +146,14 @@ export default async function CaseStudyPage({
       ),
     },
     industry && { label: "Industry", value: industry },
-    study.fields.solution && { label: "Solution", value: study.fields.solution },
-    study.fields.duration && { label: "Duration", value: study.fields.duration },
+    study.fields.solution && {
+      label: "Solution",
+      value: study.fields.solution,
+    },
+    study.fields.duration && {
+      label: "Duration",
+      value: study.fields.duration,
+    },
     study.fields.team && { label: "Team", value: study.fields.team },
   ].filter(Boolean) as { label: string; value: React.ReactNode }[];
 
@@ -237,7 +257,10 @@ export default async function CaseStudyPage({
             </header>
 
             {heroImage && (
-              <div className="relative aspect-[2/1] rounded-lg overflow-hidden lg:self-center">
+              <div
+                className="relative rounded-lg overflow-hidden lg:self-center"
+                style={{ aspectRatio: caseStudyImageRatio(study) }}
+              >
                 <Image
                   src={heroImage}
                   alt={image?.description?.trim() || image?.title || title}
@@ -250,72 +273,98 @@ export default async function CaseStudyPage({
             )}
           </div>
 
-          {facts.length > 0 && (
-            <dl className="mt-14 lg:mt-20 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(12rem,1fr))] border-y border-black/10 py-8">
-              {facts.map((f) => (
-                <div key={f.label}>
-                  <dt
-                    className="text-xs font-semibold uppercase tracking-[0.16em] mb-1.5"
-                    style={{ color: accent.text }}
-                  >
-                    {f.label}
-                  </dt>
-                  <dd className="text-text-primary leading-snug">{f.value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
+          {/*
+            Desktop: write-up beside a sticky sidebar with the facts, quote and
+            CTA. Phones: the sidebar's facts and quote come first.
+          */}
+          <div className="mt-14 lg:mt-20 grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16 items-start">
+            <aside className="space-y-8 lg:col-start-2 lg:row-start-1 lg:sticky lg:top-28">
+              {facts.length > 0 && (
+                <dl className="grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-1 border-y border-black/10 py-6">
+                  {facts.map((f) => (
+                    <div
+                      key={f.label}
+                      className={
+                        f.label === "Solution" || f.label === "Team"
+                          ? "col-span-2 lg:col-span-1"
+                          : undefined
+                      }
+                    >
+                      <dt
+                        className="text-xs font-semibold uppercase tracking-[0.16em] mb-1"
+                        style={{ color: accent.text }}
+                      >
+                        {f.label}
+                      </dt>
+                      <dd className="text-text-primary leading-snug">
+                        {f.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
 
-          <div className="mt-14 lg:mt-20 max-w-3xl space-y-14 lg:space-y-16">
-            {sections.map((s, i) => (
-              <section key={i}>
-                {s.heading && (
-                  <h2 className="font-serif heading-md font-normal text-text-primary mb-6 text-balance">
-                    {s.heading}
-                  </h2>
-                )}
-                <div className="space-y-5">
-                  {s.blocks.map((b, j) =>
-                    b.type === "ul" ? (
-                      <ul
-                        key={j}
-                        className="divide-y divide-black/10 border-y border-black/10"
-                      >
-                        {b.items.map((item) => (
-                          <ListItem key={item} text={item} dot={accent.dot} />
-                        ))}
-                      </ul>
-                    ) : isTakeaway(b.text) ? (
-                      <p
-                        key={j}
-                        className="mt-8 rounded-lg px-6 py-6 lg:px-8 font-serif text-xl lg:text-2xl leading-snug text-text-primary text-balance"
-                        style={{ backgroundColor: `${accent.dot}14` }}
-                      >
-                        {b.text.trim().slice(2, -2)}
-                      </p>
-                    ) : (
-                      <p
-                        key={j}
-                        className="text-text-secondary text-lg leading-relaxed"
-                      >
-                        {renderInline(b.text)}
-                      </p>
-                    ),
+              {quote && (
+                <figure
+                  className="rounded-lg p-6"
+                  style={{ backgroundColor: `${accent.dot}14` }}
+                >
+                  <blockquote className="font-serif text-xl leading-snug text-text-primary italic">
+                    &ldquo;{quote}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-3 text-sm text-text-secondary">
+                    Client feedback
+                  </figcaption>
+                </figure>
+              )}
+
+              <div className="hidden lg:block">
+                <Button variant="primary" href="/contact" className="w-full">
+                  Book a Free Consultation
+                </Button>
+              </div>
+            </aside>
+
+            <div className="lg:col-start-1 lg:row-start-1 space-y-14 lg:space-y-16">
+              {sections.map((s, i) => (
+                <section key={i}>
+                  {s.heading && (
+                    <h2 className="font-serif heading-md font-normal text-text-primary mb-6 text-balance">
+                      {s.heading}
+                    </h2>
                   )}
-                </div>
-              </section>
-            ))}
-
-            {quote && (
-              <figure className="border-t border-black/10 pt-10">
-                <blockquote className="font-serif text-2xl lg:text-3xl leading-snug text-text-primary italic text-balance">
-                  &ldquo;{quote}&rdquo;
-                </blockquote>
-                <figcaption className="mt-4 text-sm text-text-secondary">
-                  Client feedback
-                </figcaption>
-              </figure>
-            )}
+                  <div className="space-y-5">
+                    {s.blocks.map((b, j) =>
+                      b.type === "ul" ? (
+                        <ul
+                          key={j}
+                          className="grid gap-x-8 gap-y-5 sm:grid-cols-2 pt-1"
+                        >
+                          {b.items.map((item) => (
+                            <ListItem key={item} text={item} dot={accent.dot} />
+                          ))}
+                        </ul>
+                      ) : isTakeaway(b.text) ? (
+                        <p
+                          key={j}
+                          className="mt-8 rounded-lg px-6 py-6 lg:px-8 font-serif text-xl lg:text-2xl leading-snug text-text-primary text-balance"
+                          style={{ backgroundColor: `${accent.dot}14` }}
+                        >
+                          {b.text.trim().slice(2, -2)}
+                        </p>
+                      ) : (
+                        <p
+                          key={j}
+                          className="text-text-secondary text-lg leading-relaxed"
+                        >
+                          {renderInline(b.text)}
+                        </p>
+                      ),
+                    )}
+                  </div>
+                </section>
+              ))}
+            </div>
           </div>
 
           <section className="mt-20 lg:mt-28 rounded-lg bg-bg-dark px-6 py-12 lg:px-16 lg:py-16 text-center">
