@@ -1,5 +1,6 @@
 import { createClient, Entry, EntrySkeletonType } from "contentful";
 import { serviceSlug, type Service } from "@/lib/services";
+import { hasCaseStudyPage, type CaseStudy } from "@/lib/caseStudies";
 
 // Contentful client — Content Delivery API (serves published content).
 const contentful = createClient({
@@ -76,6 +77,18 @@ export async function getCaseStudies() {
     include: 2,
   });
   return response.items;
+}
+
+/** All case studies in display order, typed. */
+export async function getCaseStudyList() {
+  return (await getCaseStudies()) as unknown as CaseStudy[];
+}
+
+/** The case study page for `slug`, with the others that have pages. */
+export async function getCaseStudyBySlug(slug: string) {
+  const withPages = (await getCaseStudyList()).filter(hasCaseStudyPage);
+  const study = withPages.find((c) => c.fields.slug!.trim() === slug);
+  return study ? { study, others: withPages.filter((c) => c !== study) } : null;
 }
 
 export async function getTechnologyStack() {

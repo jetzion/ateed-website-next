@@ -1,6 +1,16 @@
 "use client";
 
 import { useRef, useState, useCallback } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { contentfulImageUrl } from "@/lib/contentfulImage";
+import {
+  caseStudyIndustry,
+  caseStudyPath,
+  caseStudyTitle,
+  hasCaseStudyPage,
+  type CaseStudy,
+} from "@/lib/caseStudies";
 import { useGSAP, gsap } from "@/hooks/useGSAP";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FadeIn } from "@/components/animations/FadeIn";
@@ -16,31 +26,10 @@ const INDUSTRY_COLORS: Record<string, string> = {
 
 const DEFAULT_ACCENT = "#3B8DD6";
 
-// Split "Industry - Project Title" into parts
-function parseTitle(name?: string) {
-  if (!name) return { industry: "", title: name || "" };
-  const idx = name.indexOf(" - ");
-  if (idx === -1) return { industry: "", title: name };
-  return { industry: name.slice(0, idx).trim(), title: name.slice(idx + 3).trim() };
-}
-
 // Strip wrapping quotation marks from feedback text
 function cleanQuote(text?: string) {
   if (!text) return "";
   return text.replace(/^["""\s]+|["""\s]+$/g, "").trim();
-}
-
-interface CaseStudy {
-  fields: {
-    name?: string;
-    description?: string;
-    duration?: string;
-    team?: string;
-    clientFeedback?: string;
-  };
-  sys: {
-    id: string;
-  };
 }
 
 interface CaseStudiesProps {
@@ -119,12 +108,15 @@ export function CaseStudies({ data }: CaseStudiesProps) {
   if (!data || data.length === 0) return null;
 
   const study = data[currentIndex];
-  const { industry, title } = parseTitle(study.fields.name);
+  const industry = caseStudyIndustry(study);
+  const title = caseStudyTitle(study);
+  const imageUrl = contentfulImageUrl(study.fields.image?.fields?.file?.url, 1000);
+  const image = study.fields.image?.fields;
   const accent = INDUSTRY_COLORS[industry] || DEFAULT_ACCENT;
   const quote = cleanQuote(study.fields.clientFeedback);
 
   return (
-    <section className="relative py-20 lg:py-24 bg-bg-primary">
+    <section id="work" className="relative py-20 lg:py-24 bg-bg-primary scroll-mt-20">
       <div className="container mx-auto px-4 lg:px-8">
         <FadeIn>
           <SectionHeading eyebrow="Case Studies">Selected work</SectionHeading>
@@ -147,54 +139,100 @@ export function CaseStudies({ data }: CaseStudiesProps) {
               {String(currentIndex + 1).padStart(2, "0")}
             </span>
 
-            {/* Industry tag */}
-            {industry && (
-              <span
-                className="inline-block text-[0.7rem] font-semibold tracking-[0.12em] uppercase px-3 py-1 rounded-full mb-6"
-                style={{
-                  color: accent,
-                  backgroundColor: `${accent}10`,
-                  border: `1px solid ${accent}20`,
-                }}
-              >
-                {industry}
-              </span>
-            )}
-
-            {/* Clean title + accent line */}
-            <h3 className="font-serif heading-md font-normal text-text-primary mb-2 max-w-3xl">
-              {title}
-            </h3>
+            {/* Desktop: details beside the image. Phones: image after the details. */}
             <div
-              className="w-12 h-[2px] rounded-full mb-6"
-              style={{ backgroundColor: accent }}
-            />
-
-            {/* Description */}
-            <p className="text-text-secondary text-[0.95rem] md:text-lg leading-relaxed mb-8 max-w-2xl">
-              {study.fields.description}
-            </p>
-
-            {/* Stats with accent top borders */}
-            <div className="flex flex-wrap gap-8 mb-10">
-              {study.fields.duration && (
-                <div className="pt-3" style={{ borderTop: `2px solid ${accent}` }}>
-                  <span className="block text-[0.65rem] font-semibold tracking-[0.18em] uppercase text-text-tertiary mb-1">
-                    Duration
+              className={
+                imageUrl
+                  ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-12"
+                  : undefined
+              }
+            >
+              <div>
+                {/* Industry tag */}
+                {industry && (
+                  <span
+                    className="inline-block max-w-[calc(100%-4rem)] text-[0.7rem] font-semibold tracking-[0.12em] uppercase px-3 py-1 rounded-full mb-6"
+                    style={{
+                      color: accent,
+                      backgroundColor: `${accent}10`,
+                      border: `1px solid ${accent}20`,
+                    }}
+                  >
+                    {industry}
                   </span>
-                  <span className="text-text-primary font-medium text-sm">
-                    {study.fields.duration}
-                  </span>
+                )}
+
+                {/* Clean title + accent line */}
+                <h3 className="font-serif heading-md font-normal text-text-primary mb-2 max-w-3xl">
+                  {title}
+                </h3>
+                <div
+                  className="w-12 h-[2px] rounded-full mb-6"
+                  style={{ backgroundColor: accent }}
+                />
+
+                {/* Description */}
+                <p className="text-text-secondary text-[0.95rem] md:text-lg leading-relaxed mb-8 max-w-2xl">
+                  {study.fields.description}
+                </p>
+
+                {/* Stats with accent top borders */}
+                <div className="flex flex-wrap gap-8 mb-10 empty:hidden">
+                  {study.fields.duration && (
+                    <div className="pt-3" style={{ borderTop: `2px solid ${accent}` }}>
+                      <span className="block text-[0.65rem] font-semibold tracking-[0.18em] uppercase text-text-tertiary mb-1">
+                        Duration
+                      </span>
+                      <span className="text-text-primary font-medium text-sm">
+                        {study.fields.duration}
+                      </span>
+                    </div>
+                  )}
+                  {study.fields.team && (
+                    <div className="pt-3" style={{ borderTop: `2px solid ${accent}` }}>
+                      <span className="block text-[0.65rem] font-semibold tracking-[0.18em] uppercase text-text-tertiary mb-1">
+                        Team
+                      </span>
+                      <span className="text-text-primary font-medium text-sm">
+                        {study.fields.team}
+                      </span>
+                    </div>
+                  )}
                 </div>
-              )}
-              {study.fields.team && (
-                <div className="pt-3" style={{ borderTop: `2px solid ${accent}` }}>
-                  <span className="block text-[0.65rem] font-semibold tracking-[0.18em] uppercase text-text-tertiary mb-1">
-                    Team
-                  </span>
-                  <span className="text-text-primary font-medium text-sm">
-                    {study.fields.team}
-                  </span>
+
+                {hasCaseStudyPage(study) && (
+                  <Link
+                    href={caseStudyPath(study)}
+                    className="group inline-flex items-center gap-2 font-medium text-text-primary mb-10 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"
+                  >
+                    Read the case study
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke={accent}
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className="transition-transform group-hover:translate-x-1"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </Link>
+                )}
+              </div>
+              {imageUrl && (
+                <div className="relative aspect-[3/2] mb-10 lg:mt-16 rounded-md overflow-hidden">
+                  <Image
+                    key={study.sys.id}
+                    src={imageUrl}
+                    alt={image?.description?.trim() || image?.title || title}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                  />
                 </div>
               )}
             </div>

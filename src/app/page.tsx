@@ -3,7 +3,7 @@ import {
   getServices,
   getMission,
   getIndustries,
-  getCaseStudies,
+  getCaseStudyList,
   getTechnologyStack,
   getHeroSection,
 } from "@/lib/contentful";
@@ -31,7 +31,7 @@ export default async function HomePage() {
       getMission("Home"),
       getServices(),
       getIndustries(),
-      getCaseStudies(),
+      getCaseStudyList(),
       getTechnologyStack(),
     ]);
 
