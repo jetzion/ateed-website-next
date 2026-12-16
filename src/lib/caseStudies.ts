@@ -9,7 +9,14 @@ export interface CaseStudy {
     team?: string;
     clientFeedback?: string;
     image?: {
-      fields?: { title?: string; description?: string; file?: { url?: string } };
+      fields?: {
+        title?: string;
+        description?: string;
+        file?: {
+          url?: string;
+          details?: { image?: { width: number; height: number } };
+        };
+      };
     };
     /** Markdown write-up; "## Heading" starts a section. */
     body?: string;
@@ -45,6 +52,15 @@ export function caseStudyIndustry(study: CaseStudy) {
 /** Display title without the "Industry - " prefix. */
 export function caseStudyTitle(study: CaseStudy) {
   return parseCaseStudyName(study.fields.name).title;
+}
+
+/**
+ * CSS aspect-ratio of the case study image, so it is shown whole (screenshots
+ * must not be cropped). Falls back to 3:2 when Contentful has no dimensions.
+ */
+export function caseStudyImageRatio(study: CaseStudy) {
+  const size = study.fields.image?.fields?.file?.details?.image;
+  return size ? `${size.width} / ${size.height}` : "3 / 2";
 }
 
 /** Only case studies with a write-up and a slug get their own page. */
