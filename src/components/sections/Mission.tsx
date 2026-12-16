@@ -104,7 +104,7 @@ export function Mission({ data }: MissionProps) {
         {/* Centered editorial quote */}
         <div className="max-w-3xl mx-auto text-center relative">
           <FadeIn>
-            <span className="inline-block text-xs font-medium tracking-[0.2em] uppercase text-accent mb-8">
+            <span className="inline-block text-xs font-medium tracking-[0.2em] uppercase text-accent-strong mb-8">
               {heading}
             </span>
           </FadeIn>
