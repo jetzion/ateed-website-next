@@ -1,6 +1,11 @@
 import { MetadataRoute } from "next";
-import { getBlogPosts, getServiceList } from "@/lib/contentful";
+import {
+  getBlogPosts,
+  getCaseStudyList,
+  getServiceList,
+} from "@/lib/contentful";
 import { serviceSlug } from "@/lib/services";
+import { caseStudyPath, hasCaseStudyPage } from "@/lib/caseStudies";
 
 function getSlug(title: string) {
   return encodeURIComponent(title.trim().toLowerCase().replace(/\s+/g, "-"));
@@ -83,5 +88,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error("Error fetching services for sitemap:", error);
   }
 
-  return [...staticPages, ...servicePages, ...blogPages];
+  // One page per case study that has a write-up
+  let caseStudyPages: MetadataRoute.Sitemap = [];
+  try {
+    const studies = await getCaseStudyList();
+    caseStudyPages = studies.filter(hasCaseStudyPage).map((c) => ({
+      url: `${baseUrl}${caseStudyPath(c)}`,
+      lastModified: c.sys.updatedAt ? new Date(c.sys.updatedAt) : new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    }));
+  } catch (error) {
+    console.error("Error fetching case studies for sitemap:", error);
+  }
+
+  return [...staticPages, ...servicePages, ...caseStudyPages, ...blogPages];
 }
