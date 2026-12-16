@@ -309,12 +309,15 @@ export default async function CaseStudyPage({
                   className="rounded-lg p-6"
                   style={{ backgroundColor: `${accent.dot}14` }}
                 >
+                  <figcaption
+                    className="text-xs font-semibold uppercase tracking-[0.16em] mb-3"
+                    style={{ color: accent.text }}
+                  >
+                    Client Feedback
+                  </figcaption>
                   <blockquote className="font-serif text-xl leading-snug text-text-primary italic">
                     &ldquo;{quote}&rdquo;
                   </blockquote>
-                  <figcaption className="mt-3 text-sm text-text-secondary">
-                    Client feedback
-                  </figcaption>
                 </figure>
               )}
 
