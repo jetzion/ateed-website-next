@@ -21,7 +21,7 @@ export default function NotFound() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-white rounded-full hover:bg-accent-hover transition-colors duration-300"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-accent-strong text-white rounded-full hover:bg-accent-hover transition-colors duration-300"
           >
             Back to Home
           </Link>

@@ -209,7 +209,7 @@ export function AuditResults({
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
             href="/contact"
-            className="inline-flex items-center bg-accent text-white px-8 py-3.5 rounded-full font-medium hover:bg-accent-hover transition-all duration-300 hover:shadow-lg hover:shadow-accent/20"
+            className="inline-flex items-center bg-accent-strong text-white px-8 py-3.5 rounded-full font-medium hover:bg-accent-hover transition-all duration-300 hover:shadow-lg hover:shadow-accent/20"
           >
             Get in Touch
           </Link>

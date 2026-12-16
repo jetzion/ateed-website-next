@@ -177,7 +177,7 @@ export function AuditPageClient() {
               </p>
               <button
                 onClick={handleReset}
-                className="inline-block bg-accent text-white px-8 py-3 rounded-full font-medium hover:bg-accent-hover transition-colors"
+                className="inline-block bg-accent-strong text-white px-8 py-3 rounded-full font-medium hover:bg-accent-hover transition-colors"
               >
                 Try Again
               </button>

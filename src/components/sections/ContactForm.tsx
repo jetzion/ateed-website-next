@@ -83,7 +83,7 @@ export function ContactForm() {
         </p>
         <Link
           href="/"
-          className="inline-block bg-accent text-white px-8 py-3 rounded-full font-medium hover:bg-accent-hover transition-colors"
+          className="inline-block bg-accent-strong text-white px-8 py-3 rounded-full font-medium hover:bg-accent-hover transition-colors"
         >
           Return to Homepage
         </Link>
@@ -244,7 +244,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full bg-accent text-white py-3.5 px-6 rounded-full font-medium hover:bg-accent-hover transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center hover:shadow-lg hover:shadow-accent/20"
+        className="w-full bg-accent-strong text-white py-3.5 px-6 rounded-full font-medium hover:bg-accent-hover transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center hover:shadow-lg hover:shadow-accent/20"
       >
         {isSubmitting ? (
           <>

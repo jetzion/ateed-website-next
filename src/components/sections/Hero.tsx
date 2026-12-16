@@ -259,7 +259,7 @@ export function Hero({ data }: HeroProps) {
             <FadeIn delay={0.1}>
               <div className="flex items-center gap-3 mb-5">
                 <span className="h-px w-8 bg-accent/50" />
-                <span className="text-xs font-medium tracking-[0.2em] uppercase text-accent">
+                <span className="text-xs font-medium tracking-[0.2em] uppercase text-accent-strong">
                   Custom Software Development
                 </span>
               </div>
@@ -274,19 +274,16 @@ export function Hero({ data }: HeroProps) {
               {data?.fields?.heading || DEFAULT_HEADING}
             </TextReveal>
 
+            {/* Shown without a fade: the intro is the phone LCP element. */}
             {data?.fields?.description && (
-              <FadeIn delay={0.5}>
-                <p className="font-serif text-xl md:text-2xl text-accent mb-4">
-                  {data.fields.description}
-                </p>
-              </FadeIn>
+              <p className="font-serif text-xl md:text-2xl text-accent-strong mb-4">
+                {data.fields.description}
+              </p>
             )}
 
-            <FadeIn delay={0.6}>
-              <p className="text-lg md:text-xl text-text-secondary leading-relaxed mb-8">
-                {data?.fields?.introText || DEFAULT_INTRO}
-              </p>
-            </FadeIn>
+            <p className="text-lg md:text-xl text-text-secondary leading-relaxed mb-8">
+              {data?.fields?.introText || DEFAULT_INTRO}
+            </p>
 
             <FadeIn delay={0.8}>
               <div className="flex flex-wrap gap-4">

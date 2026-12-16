@@ -22,7 +22,7 @@ export function SectionHeading({
       {eyebrow && (
         <span
           className={`inline-block text-xs font-medium tracking-[0.2em] uppercase mb-4 ${
-            dark ? "text-text-tertiary" : "text-accent"
+            dark ? "text-text-tertiary" : "text-accent-strong"
           }`}
         >
           {eyebrow}

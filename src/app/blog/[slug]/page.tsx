@@ -115,7 +115,7 @@ const richTextOptions: Options = {
       return `
         <figure class="my-8">
           <img src="${fullUrl}" alt="${description || title || "Blog image"}" class="rounded-lg w-full" />
-          ${description ? `<figcaption class="text-center text-sm text-[#A8A29E] mt-2">${description}</figcaption>` : ""}
+          ${description ? `<figcaption class="text-center text-sm text-[#6E6863] mt-2">${description}</figcaption>` : ""}
         </figure>
       `;
     },
@@ -278,7 +278,7 @@ export default async function BlogPostPage({
               </p>
             )}
 
-            <time className="text-text-tertiary block mb-6">{publishDate}</time>
+            <time className="text-text-secondary block mb-6">{publishDate}</time>
 
             {/* Author Info */}
             <div className="flex items-center justify-center gap-4">
@@ -314,6 +314,7 @@ export default async function BlogPostPage({
                       href={linkedInLink}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`${authorName} on LinkedIn`}
                     >
                       <svg
                         className="w-4 h-4 text-accent"
@@ -325,18 +326,19 @@ export default async function BlogPostPage({
                     </a>
                   )}
                 </div>
-                <p className="text-sm text-text-tertiary">{authorTitle}</p>
+                <p className="text-sm text-text-secondary">{authorTitle}</p>
               </div>
             </div>
 
             {/* Share Buttons */}
             <div className="flex items-center justify-center gap-4 mt-6">
-              <span className="text-sm text-text-tertiary">Share:</span>
+              <span className="text-sm text-text-secondary">Share:</span>
               <a
                 href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(`https://www.ateedtech.com/blog/${slug}`)}&text=${encodeURIComponent(post.fields.title)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-text-tertiary hover:text-accent"
+                aria-label="Share on X"
+                className="text-text-secondary hover:text-accent-strong"
               >
                 <svg
                   className="w-5 h-5"
@@ -350,7 +352,8 @@ export default async function BlogPostPage({
                 href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://www.ateedtech.com/blog/${slug}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-text-tertiary hover:text-accent"
+                aria-label="Share on Facebook"
+                className="text-text-secondary hover:text-accent-strong"
               >
                 <svg
                   className="w-5 h-5"
@@ -364,7 +367,8 @@ export default async function BlogPostPage({
                 href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(`https://www.ateedtech.com/blog/${slug}`)}&title=${encodeURIComponent(post.fields.title)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-text-tertiary hover:text-accent"
+                aria-label="Share on LinkedIn"
+                className="text-text-secondary hover:text-accent-strong"
               >
                 <svg
                   className="w-5 h-5"
@@ -391,7 +395,7 @@ export default async function BlogPostPage({
                 />
               </div>
               {post.fields.heroImage?.fields?.description && (
-                <figcaption className="text-center text-sm text-text-tertiary mt-3">
+                <figcaption className="text-center text-sm text-text-secondary mt-3">
                   {post.fields.heroImage.fields.description}
                 </figcaption>
               )}
@@ -409,7 +413,7 @@ export default async function BlogPostPage({
             <section className="max-w-6xl mx-auto mt-20 pt-12 border-t border-border">
               <div className="flex items-center gap-3 mb-3">
                 <span className="h-px w-8 bg-accent/50" />
-                <span className="text-xs font-medium tracking-[0.2em] uppercase text-accent">
+                <span className="text-xs font-medium tracking-[0.2em] uppercase text-accent-strong">
                   More to Read
                 </span>
               </div>
@@ -494,7 +498,7 @@ export default async function BlogPostPage({
                               {relatedAuthorName}
                             </span>
                           </div>
-                          <time className="text-text-tertiary">
+                          <time className="text-text-secondary">
                             {relatedDate}
                           </time>
                         </div>
