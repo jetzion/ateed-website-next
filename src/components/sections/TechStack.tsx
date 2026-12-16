@@ -92,17 +92,21 @@ interface TechStackItem {
 }
 
 interface TechStackProps {
+  eyebrow?: string;
+  heading?: string;
   data: TechStackItem[];
 }
 
 /** The tools we build with: one row per category, tools inline. */
-export function TechStack({ data }: TechStackProps) {
+export function TechStack({ data, eyebrow, heading }: TechStackProps) {
   if (!data || data.length === 0) return null;
 
   return (
     <section className="py-20 lg:py-24 bg-bg-primary">
       <div className="container mx-auto px-4 lg:px-8">
-        <SectionHeading eyebrow="Technology">Our stack</SectionHeading>
+        <SectionHeading eyebrow={eyebrow || "Technology"}>
+          {heading || "Our stack"}
+        </SectionHeading>
 
         <dl className="divide-y divide-black/10 border-y border-black/10">
           {data.map((group, index) => {
