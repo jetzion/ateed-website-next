@@ -173,7 +173,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-16 pt-8 border-t border-border-dark flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-text-tertiary text-sm">
-            Copyright &copy; 2019, 2026 Ateed Tech LLC.
+            Copyright &copy; 2019&ndash;{new Date().getFullYear()} Ateed Tech LLC.
           </p>
 
           <button

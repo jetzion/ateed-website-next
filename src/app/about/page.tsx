@@ -11,6 +11,7 @@ import { Mission } from "@/components/sections/Mission";
 import { Team } from "@/components/sections/Team";
 import { CoreValues } from "@/components/sections/CoreValues";
 import { TechStack } from "@/components/sections/TechStack";
+import { HomeCTA } from "@/components/sections/HomeCTA";
 import type { ContentfulEntry } from "@/types/contentful";
 
 interface HeroFields {
@@ -55,7 +56,6 @@ export default async function AboutPage() {
         heading={hero?.fields?.heading || "About Us"}
         description={hero?.fields?.description || "Learn more about Ateed Tech"}
         backgroundImage={backgroundImage}
-        nextSectionId={missionData[0] ? "mission" : undefined}
       />
 
       {missionData[0] && (
@@ -91,6 +91,8 @@ export default async function AboutPage() {
           stackData as unknown as React.ComponentProps<typeof TechStack>["data"]
         }
       />
+
+      <HomeCTA />
     </>
   );
 }
