@@ -1,9 +1,4 @@
-"use client";
-
-import { useRef, useState } from "react";
-import { useGSAP, gsap } from "@/hooks/useGSAP";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { FadeIn } from "@/components/animations/FadeIn";
 
 // Per-category accent colors
 const CATEGORY_COLORS: Record<string, string> = {
@@ -61,20 +56,18 @@ const TECH_LOGOS: Record<string, string> = {
   OpenAI: "/logos/openai.svg",
 };
 
-/* Small logo with accent-dot fallback if image fails */
+/** A tool's logo, or an accent dot when there is no logo for it. */
 function TechLogo({ name, accent }: { name: string; accent: string }) {
-  const [failed, setFailed] = useState(false);
   const url = TECH_LOGOS[name];
-
-  if (!url || failed) {
+  if (!url) {
     return (
       <span
-        className="w-1.5 h-1.5 rounded-full flex-shrink-0"
+        className="size-1.5 shrink-0 rounded-full"
         style={{ backgroundColor: accent }}
+        aria-hidden="true"
       />
     );
   }
-
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -83,8 +76,7 @@ function TechLogo({ name, accent }: { name: string; accent: string }) {
       width={20}
       height={20}
       loading="lazy"
-      className="w-5 h-5 flex-shrink-0 object-contain"
-      onError={() => setFailed(true)}
+      className="size-5 shrink-0 object-contain"
     />
   );
 }
@@ -103,117 +95,52 @@ interface TechStackProps {
   data: TechStackItem[];
 }
 
+/** The tools we build with: one row per category, tools inline. */
 export function TechStack({ data }: TechStackProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    if (!gridRef.current) return;
-
-    const cards = gridRef.current.querySelectorAll(".tech-card");
-    if (cards.length === 0) return;
-
-    gsap.fromTo(
-      cards,
-      { opacity: 0, y: 50 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.7,
-        stagger: 0.1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: gridRef.current,
-          start: "top 85%",
-          toggleActions: "play none none none",
-        },
-      }
-    );
-  }, [data]);
-
   if (!data || data.length === 0) return null;
 
   return (
-    <section ref={sectionRef} className="relative py-20 lg:py-24 bg-bg-primary">
+    <section className="py-20 lg:py-24 bg-bg-primary">
       <div className="container mx-auto px-4 lg:px-8">
-        <FadeIn>
-          <SectionHeading eyebrow="Technology">Our stack</SectionHeading>
-        </FadeIn>
+        <SectionHeading eyebrow="Technology">Our stack</SectionHeading>
 
-        <div
-          ref={gridRef}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
-        >
-          {data.map((techStack, index) => {
-            const title = techStack.fields?.title || "";
+        <dl className="divide-y divide-black/10 border-y border-black/10">
+          {data.map((group, index) => {
+            const title = group.fields?.title || "";
             const accent =
               CATEGORY_COLORS[title] ||
               FALLBACK_COLORS[index % FALLBACK_COLORS.length];
 
             return (
               <div
-                key={techStack.sys.id}
-                className="tech-card group relative rounded-2xl p-6 lg:p-8 transition-all duration-300 overflow-hidden"
-                style={
-                  {
-                    "--card-accent": accent,
-                    background: `linear-gradient(145deg, ${accent}08 0%, rgba(255,255,255,0.65) 40%, ${accent}05 100%)`,
-                    backdropFilter: "blur(16px)",
-                    WebkitBackdropFilter: "blur(16px)",
-                    border: "1px solid rgba(59,141,214,0.08)",
-                    boxShadow:
-                      "0 4px 24px rgba(30,80,160,0.04), 0 1px 3px rgba(0,0,0,0.02)",
-                  } as React.CSSProperties
-                }
-                onMouseEnter={(e) => {
-                  const el = e.currentTarget;
-                  el.style.transform = "translateY(-6px)";
-                  el.style.boxShadow = `0 16px 48px ${accent}18, 0 4px 12px rgba(0,0,0,0.06)`;
-                  el.style.borderColor = `${accent}25`;
-                }}
-                onMouseLeave={(e) => {
-                  const el = e.currentTarget;
-                  el.style.transform = "";
-                  el.style.boxShadow =
-                    "0 4px 24px rgba(30,80,160,0.04), 0 1px 3px rgba(0,0,0,0.02)";
-                  el.style.borderColor = "rgba(59,141,214,0.08)";
-                }}
+                key={group.sys.id}
+                className="grid gap-3 py-5 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8 md:items-center"
               >
-                {/* Decorative radial glow in top-right corner */}
-                <div
-                  className="absolute -top-10 -right-10 w-36 h-36 rounded-full opacity-[0.06] group-hover:opacity-[0.12] transition-opacity duration-500 pointer-events-none"
-                  style={{
-                    background: `radial-gradient(circle, ${accent} 0%, transparent 70%)`,
-                  }}
-                />
-
-                {/* Category heading + accent line */}
-                <div className="w-fit mb-5 relative">
-                  <h3 className="font-serif heading-sm font-normal text-text-primary transition-colors duration-300 group-hover:text-[var(--card-accent)]">
-                    {title}
-                  </h3>
-                  <div
-                    className="w-8 h-[2px] rounded-full group-hover:w-full transition-all duration-500 mt-2"
+                <dt className="flex items-center gap-3 font-serif text-xl text-text-primary">
+                  <span
+                    className="h-4 w-[2px] rounded-full"
                     style={{ backgroundColor: accent }}
+                    aria-hidden="true"
                   />
-                </div>
-
-                {/* Tech items with logos */}
-                <ul className="space-y-3 relative">
-                  {techStack.fields.stackList?.map((item, i) => (
-                    <li
-                      key={i}
-                      className="flex items-center gap-3 text-text-secondary text-sm"
-                    >
-                      <TechLogo name={item} accent={accent} />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                  {title}
+                </dt>
+                <dd>
+                  <ul className="flex flex-wrap gap-x-7 gap-y-3">
+                    {group.fields.stackList?.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-center gap-2.5 text-text-secondary"
+                      >
+                        <TechLogo name={item} accent={accent} />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
               </div>
             );
           })}
-        </div>
+        </dl>
       </div>
     </section>
   );

@@ -4,11 +4,13 @@ import {
   getMission,
   getTeamMembers,
   getCoreValues,
+  getTechnologyStack,
 } from "@/lib/contentful";
 import { PageHero } from "@/components/sections/PageHero";
 import { Mission } from "@/components/sections/Mission";
 import { Team } from "@/components/sections/Team";
 import { CoreValues } from "@/components/sections/CoreValues";
+import { TechStack } from "@/components/sections/TechStack";
 import type { ContentfulEntry } from "@/types/contentful";
 
 interface HeroFields {
@@ -28,12 +30,14 @@ export const dynamic = "force-static";
 export const revalidate = 3600;
 
 export default async function AboutPage() {
-  const [heroData, missionData, teamData, valuesData] = await Promise.all([
-    getHeroSection("AboutUs"),
-    getMission("About"),
-    getTeamMembers(),
-    getCoreValues(),
-  ]);
+  const [heroData, missionData, teamData, valuesData, stackData] =
+    await Promise.all([
+      getHeroSection("AboutUs"),
+      getMission("About"),
+      getTeamMembers(),
+      getCoreValues(),
+      getTechnologyStack(),
+    ]);
 
   const hero = heroData[0] as unknown as
     | ContentfulEntry<HeroFields>
@@ -81,6 +85,12 @@ export default async function AboutPage() {
           }
         />
       )}
+
+      <TechStack
+        data={
+          stackData as unknown as React.ComponentProps<typeof TechStack>["data"]
+        }
+      />
     </>
   );
 }

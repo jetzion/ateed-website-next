@@ -4,14 +4,12 @@ import {
   getMission,
   getIndustries,
   getCaseStudyList,
-  getTechnologyStack,
   getHeroSection,
 } from "@/lib/contentful";
 import { Hero } from "@/components/sections/Hero";
 import { Mission } from "@/components/sections/Mission";
 import { Services } from "@/components/sections/Services";
 import { Industries } from "@/components/sections/Industries";
-import { TechStack } from "@/components/sections/TechStack";
 import { CaseStudies } from "@/components/sections/CaseStudies";
 import { HomeCTA } from "@/components/sections/HomeCTA";
 
@@ -25,14 +23,13 @@ export const revalidate = 3600; // Revalidate every hour
 
 export default async function HomePage() {
   // Fetch all data in parallel for faster loading
-  const [heroSection, mission, services, industries, caseStudies, techStack] =
+  const [heroSection, mission, services, industries, caseStudies] =
     await Promise.all([
       getHeroSection("Home"),
       getMission("Home"),
       getServices(),
       getIndustries(),
       getCaseStudyList(),
-      getTechnologyStack(),
     ]);
 
   return (
@@ -144,7 +141,6 @@ export default async function HomePage() {
       <CaseStudies data={caseStudies ?? []} />
       <Industries data={industries ?? []} />
       <Mission data={mission?.[0]} />
-      <TechStack data={techStack ?? []} />
       <HomeCTA />
     </>
   );
