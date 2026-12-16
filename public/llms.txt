@@ -12,6 +12,9 @@ Ateed Tech is a custom software development company based in Boynton Beach, Flor
 - Website Development & Optimization: Professional website design, website redesign and modernization, e-commerce development, performance optimization, and ongoing maintenance. https://www.ateedtech.com/services/website-development-optimization
 - SEO & Digital Marketing: Search engine optimization, local SEO, content strategy, social media marketing, and email marketing. https://www.ateedtech.com/services/seo-digital-marketing
 
+## Case Studies
+- Using AI to Transform Cruise Training Planning (AI & Business Automation, Cruise Operations & Training Management): A custom AI planning agent that recommends training schedules across a cruise fleet, balancing ship itineraries, trainer availability, and travel costs, with human approval before any change. https://www.ateedtech.com/case-studies/using-ai-to-transform-cruise-training-planning
+
 ## Industries We Serve
 - Retail: Elevating customer experiences and streamlining operations
 - Logistics: Speed, accuracy, and operational efficiency solutions
