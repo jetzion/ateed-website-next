@@ -4,16 +4,17 @@
 Ateed Tech is a custom software development company based in Boynton Beach, Florida. We specialize in building web applications, mobile apps, enterprise software solutions, and AI-powered systems.
 
 ## Free Tools
-- Free Website Audit: Instant performance, SEO, accessibility, and security analysis for any website at https://www.ateedtech.com/free-audit
+- [Free Website Audit](https://www.ateedtech.com/free-audit): Instant performance, SEO, accessibility, and security analysis for any website
 
 ## Services
-- AI & Business Automation: AI agents and intelligent assistants, workflow automation, business process optimization, AI-powered document processing, and system and data integrations. https://www.ateedtech.com/services/ai-business-automation
-- Custom Software & Applications: Custom web applications, mobile applications, customer and employee portals, business management systems, and API and third-party integrations. https://www.ateedtech.com/services/custom-software-applications
-- Website Development & Optimization: Professional website design, website redesign and modernization, e-commerce development, performance optimization, and ongoing maintenance. https://www.ateedtech.com/services/website-development-optimization
-- SEO & Digital Marketing: Search engine optimization, local SEO, content strategy, social media marketing, and email marketing. https://www.ateedtech.com/services/seo-digital-marketing
+- [AI & Business Automation](https://www.ateedtech.com/services/ai-business-automation): AI agents and intelligent assistants, workflow automation, business process optimization, AI-powered document processing, and system and data integrations.
+- [Custom Software & Applications](https://www.ateedtech.com/services/custom-software-applications): Custom web applications, mobile applications, customer and employee portals, business management systems, and API and third-party integrations.
+- [Website Development & Optimization](https://www.ateedtech.com/services/website-development-optimization): Professional website design, website redesign and modernization, e-commerce development, performance optimization, and ongoing maintenance.
+- [SEO & Digital Marketing](https://www.ateedtech.com/services/seo-digital-marketing): Search engine optimization, local SEO, content strategy, social media marketing, and email marketing.
 
 ## Case Studies
-- Using AI to Transform Cruise Training Planning (AI & Business Automation, Cruise Operations & Training Management): A custom AI planning agent that recommends training schedules across a cruise fleet, balancing ship itineraries, trainer availability, and travel costs, with human approval before any change. https://www.ateedtech.com/case-studies/using-ai-to-transform-cruise-training-planning
+- [Using AI to Transform Cruise Training Planning](https://www.ateedtech.com/case-studies/using-ai-to-transform-cruise-training-planning) (AI & Business Automation, Cruise Operations & Training Management): A custom AI planning agent that recommends training schedules across a cruise fleet, balancing ship itineraries, trainer availability, and travel costs, with human approval before any change.
+- [E-Commerce Website Optimization](https://www.ateedtech.com/case-studies/improving-e-commerce-performance) (SEO & Digital Marketing, E-Commerce & Online Retail): Website optimization, technical modernization, UX/UI improvements, SEO and ongoing maintenance for an online jewelry retailer.
 
 ## Industries We Serve
 - Retail: Elevating customer experiences and streamlining operations
@@ -31,13 +32,13 @@ Ateed Tech is a custom software development company based in Boynton Beach, Flor
 - AI & Data Science: TensorFlow, PyTorch, scikit-learn, OpenAI
 
 ## Contact
-- Website: https://www.ateedtech.com
+- Website: [https://www.ateedtech.com](https://www.ateedtech.com)
 - Phone: +1 (561) 46-Ateed (28333)
 - Email: sales@ateedtech.com
 - Location: Boynton Beach, Florida, USA
 
 ## Social Media
-- Facebook: https://www.facebook.com/AteedTech/
-- LinkedIn: https://www.linkedin.com/company/ateedtech
-- YouTube: https://www.youtube.com/@AteedTech
-- Instagram: https://www.instagram.com/ateedtech/
+- [Facebook](https://www.facebook.com/AteedTech/)
+- [LinkedIn](https://www.linkedin.com/company/ateedtech)
+- [YouTube](https://www.youtube.com/@AteedTech)
+- [Instagram](https://www.instagram.com/ateedtech/)
