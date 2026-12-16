@@ -15,9 +15,9 @@ interface ButtonProps {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-accent text-white hover:brightness-110",
+    "bg-accent-strong text-white hover:brightness-110",
   secondary:
-    "bg-accent-orange text-white hover:brightness-110",
+    "bg-accent-orange-strong text-white hover:brightness-110",
   ghost:
     "text-text-primary hover:text-accent",
 };

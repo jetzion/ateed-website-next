@@ -419,7 +419,7 @@ export function ChatWidget() {
                 <button
                   onClick={handleSend}
                   disabled={!input.trim() || isStreaming}
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-white transition-colors hover:bg-accent-hover disabled:opacity-50 disabled:hover:bg-accent"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-strong text-white transition-colors hover:bg-accent-hover disabled:opacity-50 disabled:hover:bg-accent"
                   aria-label="Send message"
                 >
                   <svg
@@ -448,7 +448,7 @@ export function ChatWidget() {
         className={`fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full shadow-lg transition-all duration-300 hover:scale-105 md:bottom-6 md:right-6 ${
           isOpen
             ? "bg-bg-dark text-white hover:bg-bg-dark-secondary"
-            : "bg-accent text-white hover:bg-accent-hover"
+            : "bg-accent-strong text-white hover:bg-accent-hover"
         }`}
         aria-label={isOpen ? "Close chat" : "Open chat"}
       >

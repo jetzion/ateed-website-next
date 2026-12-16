@@ -97,7 +97,7 @@ export function BlogCard({
             </span>
           </div>
 
-          <time className="text-sm text-text-tertiary">{publishDate}</time>
+          <time className="text-sm text-text-secondary">{publishDate}</time>
         </div>
       </div>
     </article>

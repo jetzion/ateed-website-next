@@ -177,7 +177,7 @@ export function AuditForm({ onSubmit }: AuditFormProps) {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full bg-accent text-white py-3.5 px-6 rounded-full font-medium hover:bg-accent-hover transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center hover:shadow-lg hover:shadow-accent/20"
+        className="w-full bg-accent-strong text-white py-3.5 px-6 rounded-full font-medium hover:bg-accent-hover transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center hover:shadow-lg hover:shadow-accent/20"
       >
         {isSubmitting ? (
           <>

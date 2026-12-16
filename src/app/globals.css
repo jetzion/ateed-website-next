@@ -16,6 +16,9 @@
   --accent-hover: #2B6CB0;
   --accent-orange: #E8762D;
   --accent-orange-hover: #D06825;
+  /* Filled buttons with white text: darker shades for 4.5:1+ contrast. */
+  --accent-strong: #1F6FB5;
+  --accent-orange-strong: #B85718;
 
   --border: #E7E5E4;
   --border-dark: #44403C;
@@ -36,6 +39,8 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-orange: var(--accent-orange);
   --color-accent-orange-hover: var(--accent-orange-hover);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-orange-strong: var(--accent-orange-strong);
 
   --color-border: var(--border);
   --color-border-dark: var(--border-dark);
