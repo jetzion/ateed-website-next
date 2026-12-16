@@ -1,9 +1,4 @@
-"use client";
-
-import { useRef } from "react";
-import { useGSAP, gsap } from "@/hooks/useGSAP";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { FadeIn } from "@/components/animations/FadeIn";
 
 // Accent colors matching Services section editorial style
 const VALUE_COLORS = [
@@ -19,8 +14,6 @@ interface CoreValue {
   fields: {
     title?: string;
     description?: string;
-    iconClass?: string;
-    iconBackgroundColor?: string;
   };
   sys: {
     id: string;
@@ -31,100 +24,37 @@ interface CoreValuesProps {
   data: CoreValue[];
 }
 
+/** Values as rows: title on the left, what it means on the right. */
 export function CoreValues({ data }: CoreValuesProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const cardsRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    if (!cardsRef.current) return;
-
-    const cards = cardsRef.current.querySelectorAll(".value-card");
-    if (cards.length === 0) return;
-
-    gsap.fromTo(
-      cards,
-      { opacity: 0, y: 40, scale: 0.96, rotate: -0.5 },
-      {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        rotate: 0,
-        duration: 0.6,
-        stagger: 0.08,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: cardsRef.current,
-          start: "top 85%",
-        },
-      }
-    );
-  }, [data]);
-
-  if (!data || data.length === 0) {
-    return null;
-  }
+  if (!data || data.length === 0) return null;
 
   return (
-    <section ref={sectionRef} className="relative py-20 lg:py-24 bg-bg-primary">
+    <section className="py-20 lg:py-24 bg-bg-primary">
       <div className="container mx-auto px-4 lg:px-8">
-        <FadeIn>
-          <SectionHeading eyebrow="Our Values">
-            What drives us
-          </SectionHeading>
-        </FadeIn>
+        <SectionHeading eyebrow="Our Values">What drives us</SectionHeading>
 
-        <div
-          ref={cardsRef}
-          className="grid grid-cols-1 md:grid-cols-2 gap-px bg-border"
-        >
-          {data.map((value, index) => {
-            const color = VALUE_COLORS[index % VALUE_COLORS.length];
-            return (
-              <div
-                key={value.sys.id}
-                className="value-card bg-bg-primary p-6 lg:p-8 group transition-all duration-300"
-                style={{
-                  "--card-accent": color,
-                } as React.CSSProperties}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = `${color}0A`;
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = "";
-                }}
-              >
-                {/* Large serif number */}
+        <dl className="divide-y divide-black/10 border-y border-black/10">
+          {data.map((value, index) => (
+            <div
+              key={value.sys.id}
+              className="grid gap-2 py-6 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-8"
+            >
+              <dt className="flex items-center gap-3 self-start font-serif text-xl text-text-primary">
                 <span
-                  className="block font-serif text-4xl lg:text-5xl font-normal select-none mb-3 transition-colors duration-500"
-                  style={{ color: `${color}18` }}
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                {/* Title + expanding accent line */}
-                <div className="w-fit mb-3">
-                  <h3
-                    className="font-serif heading-sm font-normal text-text-primary transition-colors duration-300 group-hover:text-[var(--card-accent)]"
-                  >
-                    {value.fields?.title}
-                  </h3>
-                  <div
-                    className="w-8 h-[2px] rounded-full group-hover:w-full transition-all duration-500 mt-2"
-                    style={{ backgroundColor: color }}
-                  />
-                </div>
-
-                <p className="text-text-secondary text-[0.925rem] leading-relaxed">
-                  {value.fields?.description}
-                </p>
-              </div>
-            );
-          })}
-          {/* Fill empty grid cell when odd number of values */}
-          {data.length % 2 !== 0 && (
-            <div className="hidden md:block bg-bg-primary" />
-          )}
-        </div>
+                  className="h-4 w-[2px] rounded-full"
+                  style={{
+                    backgroundColor: VALUE_COLORS[index % VALUE_COLORS.length],
+                  }}
+                  aria-hidden="true"
+                />
+                {value.fields?.title}
+              </dt>
+              <dd className="max-w-3xl text-text-secondary leading-relaxed">
+                {value.fields?.description}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
