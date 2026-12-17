@@ -24,7 +24,8 @@ function contactLink(label?: string, value = "") {
     const digits = value.replace(/\D/g, "");
     return { text, href: `tel:${digits.length === 10 ? "+1" : "+"}${digits}` };
   }
-  if (value.includes("@")) return { text: value, href: `mailto:${value}` };
+  if (value.includes("@"))
+    return { text: value, href: `mailto:${value}`, newTab: true };
   return { text: value, href: undefined };
 }
 
@@ -33,7 +34,7 @@ export function ContactInfo({ data }: ContactInfoProps) {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       {data.map((contact) => {
-        const { text, href } = contactLink(
+        const { text, href, newTab } = contactLink(
           contact.fields?.contactLabel,
           contact.fields?.contactValue,
         );
@@ -42,6 +43,7 @@ export function ContactInfo({ data }: ContactInfoProps) {
           <Tag
             key={contact.sys.id}
             href={href}
+            {...(newTab && { target: "_blank", rel: "noopener noreferrer" })}
             className="block rounded-xl px-5 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-accent"
             style={{
               background: "rgba(255,255,255,0.6)",
