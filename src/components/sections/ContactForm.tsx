@@ -125,7 +125,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="firstName"
-            className="block text-xs font-medium tracking-wider uppercase text-text-tertiary mb-2"
+            className="block text-xs font-semibold tracking-wider uppercase text-text-primary mb-2"
           >
             First Name *
           </label>
@@ -142,7 +142,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="lastName"
-            className="block text-xs font-medium tracking-wider uppercase text-text-tertiary mb-2"
+            className="block text-xs font-semibold tracking-wider uppercase text-text-primary mb-2"
           >
             Last Name *
           </label>
@@ -159,7 +159,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="organization"
-            className="block text-xs font-medium tracking-wider uppercase text-text-tertiary mb-2"
+            className="block text-xs font-semibold tracking-wider uppercase text-text-primary mb-2"
           >
             Organization *
           </label>
@@ -176,7 +176,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="title"
-            className="block text-xs font-medium tracking-wider uppercase text-text-tertiary mb-2"
+            className="block text-xs font-semibold tracking-wider uppercase text-text-primary mb-2"
           >
             Title *
           </label>
@@ -193,7 +193,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="email"
-            className="block text-xs font-medium tracking-wider uppercase text-text-tertiary mb-2"
+            className="block text-xs font-semibold tracking-wider uppercase text-text-primary mb-2"
           >
             Email *
           </label>
@@ -210,7 +210,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="phone"
-            className="block text-xs font-medium tracking-wider uppercase text-text-tertiary mb-2"
+            className="block text-xs font-semibold tracking-wider uppercase text-text-primary mb-2"
           >
             Phone
           </label>
@@ -227,7 +227,7 @@ export function ContactForm() {
       <div className="mb-8">
         <label
           htmlFor="message"
-          className="block text-xs font-medium tracking-wider uppercase text-text-tertiary mb-2"
+          className="block text-xs font-semibold tracking-wider uppercase text-text-primary mb-2"
         >
           Message *
         </label>
