@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 
 const glass: CSSProperties = {
@@ -16,20 +17,9 @@ const label: CSSProperties = {
   color: "#1C1917",
 };
 
-/** AI sparkles icon: a large curved star with a small one beside it. */
-function Sparkle() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M10 6Q10.8 13.2 18 14Q10.8 14.8 10 22Q9.2 14.8 2 14Q9.2 13.2 10 6Z"
-        fill="#8B5CF6"
-      />
-      <path
-        d="M19 1.5Q19.4 4.6 22.5 5Q19.4 5.4 19 8.5Q18.6 5.4 15.5 5Q18.6 4.6 19 1.5Z"
-        fill="#8B5CF6"
-      />
-    </svg>
-  );
+/** Robot "AI" icon used as the AI marker; decorative, the label beside it names the card. */
+function AiIcon() {
+  return <Image src="/ai-icon.png" alt="" width={12} height={20} />;
 }
 
 /** Positioned wrapper the Hero animations pick up via `.hero-card`; shown from xl up, where the card area has room. */
@@ -61,7 +51,7 @@ export function ChatbotCard() {
       style={{ top: "51%", right: "0%", width: "200px" }}
     >
       <div className="flex items-center gap-1.5 mb-2">
-        <Sparkle />
+        <AiIcon />
         <span style={label}>AI Assistant</span>
       </div>
       <div
@@ -110,7 +100,7 @@ export function AgentCard() {
     >
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-1.5">
-          <Sparkle />
+          <AiIcon />
           <span style={label}>AI Agent</span>
         </div>
         <span style={{ fontSize: "9px", color: "#8B5CF6", fontWeight: 600 }}>
