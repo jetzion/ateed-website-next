@@ -5,6 +5,7 @@ import Link from "next/link";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/#services", label: "Services" },
+  { href: "/#sectors", label: "Sectors" },
   { href: "/about", label: "About Us" },
   { href: "/blog", label: "Blog" },
   // Temporarily hidden — restore when Google PageSpeed access returns
