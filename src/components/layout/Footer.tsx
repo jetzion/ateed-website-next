@@ -145,6 +145,8 @@ export function Footer() {
                 <li>
                   <a
                     href="mailto:sales@ateedtech.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-stone-300 hover:text-accent transition-colors duration-200"
                   >
                     sales@ateedtech.com
