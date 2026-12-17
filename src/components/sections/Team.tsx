@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { contentfulImageUrl } from "@/lib/contentfulImage";
+import { serviceAccent } from "@/lib/services";
 
 interface TeamMember {
   fields: {
@@ -36,7 +37,7 @@ function byRole(a: TeamMember, b: TeamMember) {
   return (a.fields?.firstName || "").localeCompare(b.fields?.firstName || "");
 }
 
-/** The team as a compact grid: photo, then name and role below it. */
+/** The team as round portraits with an accent ring, name and role below. */
 export function Team({ data, eyebrow, heading }: TeamProps) {
   if (!data || data.length === 0) return null;
 
@@ -49,26 +50,35 @@ export function Team({ data, eyebrow, heading }: TeamProps) {
           {heading || "The people behind Ateed Tech"}
         </SectionHeading>
 
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6 xl:grid-cols-6">
-          {[...data].sort(byRole).map((member) => {
+        <ul className="mx-auto flex max-w-5xl flex-wrap justify-center gap-y-10">
+          {[...data].sort(byRole).map((member, index) => {
             const url = contentfulImageUrl(
               member.fields?.picture?.fields?.file?.url,
-              480,
+              320,
             );
+            const accent = serviceAccent(index).dot;
             return (
-              <li key={member.sys.id}>
-                <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-bg-primary">
+              <li
+                key={member.sys.id}
+                className="group w-1/2 px-2 text-center sm:w-1/3 lg:w-1/6"
+              >
+                <div
+                  className="relative mx-auto size-24 sm:size-28 overflow-hidden rounded-full bg-bg-primary lg:size-32"
+                  style={{
+                    boxShadow: `0 0 0 4px #fff, 0 0 0 6px ${accent}, 0 10px 24px rgba(28,25,23,0.14)`,
+                  }}
+                >
                   {url && (
                     <Image
                       src={url}
                       alt={member.fields?.firstName || "Team member"}
                       fill
-                      className="object-cover"
-                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, (max-width: 1280px) 25vw, 16vw"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      sizes="128px"
                     />
                   )}
                 </div>
-                <h3 className="mt-3 font-serif text-lg leading-snug text-text-primary">
+                <h3 className="mt-5 font-serif text-lg leading-snug text-text-primary">
                   {member.fields?.firstName}
                 </h3>
                 <p className="text-sm text-text-secondary leading-snug">
