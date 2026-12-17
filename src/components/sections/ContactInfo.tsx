@@ -56,12 +56,12 @@ export function ContactInfo({ data }: ContactInfoProps) {
   return (
     <div
       ref={cardsRef}
-      className="flex flex-col sm:flex-row justify-center items-stretch gap-4 sm:gap-6 max-w-3xl mx-auto mb-16"
+      className="grid gap-4 sm:grid-cols-2"
     >
       {data.map((contact) => (
         <div
           key={contact.sys.id}
-          className="flex-1 rounded-xl p-6 text-center transition-all duration-300 hover:-translate-y-0.5"
+          className="rounded-xl px-5 py-4 transition-all duration-300 hover:-translate-y-0.5"
           style={{
             background: "rgba(255,255,255,0.6)",
             backdropFilter: "blur(10px)",
