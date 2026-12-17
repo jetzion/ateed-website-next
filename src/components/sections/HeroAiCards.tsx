@@ -16,12 +16,16 @@ const label: CSSProperties = {
   color: "#1C1917",
 };
 
-/** Small four-point sparkle used as the AI marker. */
+/** AI sparkles icon: a large curved star with a small one beside it. */
 function Sparkle() {
   return (
-    <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
       <path
-        d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"
+        d="M10 6Q10.8 13.2 18 14Q10.8 14.8 10 22Q9.2 14.8 2 14Q9.2 13.2 10 6Z"
+        fill="#8B5CF6"
+      />
+      <path
+        d="M19 1.5Q19.4 4.6 22.5 5Q19.4 5.4 19 8.5Q18.6 5.4 15.5 5Q18.6 4.6 19 1.5Z"
         fill="#8B5CF6"
       />
     </svg>
