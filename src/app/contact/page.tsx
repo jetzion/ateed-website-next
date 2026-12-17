@@ -44,8 +44,17 @@ export default async function ContactPage() {
         heading={hero?.fields?.heading || "Contact Us"}
         description={hero?.fields?.description || "We'd love to hear from you"}
         backgroundImage={backgroundImage}
-        nextSectionId="contact-form"
-      />
+      >
+        {contactInfo && contactInfo.length > 0 && (
+          <ContactInfo
+            data={
+              contactInfo as unknown as React.ComponentProps<
+                typeof ContactInfo
+              >["data"]
+            }
+          />
+        )}
+      </PageHero>
 
       {/* Contact Info + Form */}
       <section
@@ -73,17 +82,6 @@ export default async function ContactPage() {
         <div className="hero-grain" />
 
         <div className="container mx-auto px-4 lg:px-8 relative z-10">
-          {/* Contact info cards */}
-          {contactInfo && contactInfo.length > 0 && (
-            <ContactInfo
-              data={
-                contactInfo as unknown as React.ComponentProps<
-                  typeof ContactInfo
-                >["data"]
-              }
-            />
-          )}
-
           {/* Form */}
           <div className="max-w-2xl mx-auto">
             <ContactForm />

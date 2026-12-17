@@ -14,6 +14,8 @@ interface PageHeroProps {
   imageAlt?: string;
   /** Id of the section below; shows the scroll cue when set. */
   nextSectionId?: string;
+  /** Extra content under the description, e.g. contact details. */
+  children?: React.ReactNode;
 }
 
 export function PageHero({
@@ -22,6 +24,7 @@ export function PageHero({
   backgroundImage,
   imageAlt,
   nextSectionId,
+  children,
 }: PageHeroProps) {
   const heroRef = useRef<HTMLElement>(null);
   const orbsRef = useRef<HTMLDivElement>(null);
@@ -143,6 +146,7 @@ export function PageHero({
                 </p>
               </FadeIn>
             )}
+            {children && <div className="mt-8">{children}</div>}
           </div>
 
           {backgroundImage && (
