@@ -71,8 +71,8 @@ export function PageHero({
   return (
     <section
       ref={heroRef}
-      className={`relative pt-36 md:pt-40 ${
-        nextSectionId ? "pb-36 md:pb-40" : "pb-20 md:pb-28"
+      className={`relative pt-28 md:pt-32 ${
+        nextSectionId ? "pb-36 md:pb-40" : "pb-14 md:pb-16"
       } bg-bg-cream overflow-x-clip`}
     >
       {/* Grain texture overlay */}
@@ -150,7 +150,7 @@ export function PageHero({
               <FadeIn delay={0.4}>
                 <div
                   ref={imageRef}
-                  className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-border"
+                  className="relative aspect-video rounded-2xl overflow-hidden border border-border"
                 >
                   <Image
                     src={backgroundImage}
