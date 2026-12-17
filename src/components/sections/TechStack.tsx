@@ -108,7 +108,7 @@ export function TechStack({ data, eyebrow, heading }: TechStackProps) {
           {heading || "Our stack"}
         </SectionHeading>
 
-        <dl className="divide-y divide-black/10 border-y border-black/10">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-black/[0.06] bg-black/[0.06] shadow-[0_1px_2px_rgba(28,25,23,0.04),0_4px_16px_rgba(28,25,23,0.06)] md:grid-cols-3 xl:grid-cols-6">
           {data.map((group, index) => {
             const title = group.fields?.title || "";
             const accent =
@@ -116,35 +116,28 @@ export function TechStack({ data, eyebrow, heading }: TechStackProps) {
               FALLBACK_COLORS[index % FALLBACK_COLORS.length];
 
             return (
-              <div
-                key={group.sys.id}
-                className="grid gap-3 py-5 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8 md:items-center"
-              >
-                <dt className="flex items-center gap-3 font-serif text-xl text-text-primary">
-                  <span
-                    className="h-4 w-[2px] rounded-full"
-                    style={{ backgroundColor: accent }}
-                    aria-hidden="true"
-                  />
+              <div key={group.sys.id} className="bg-white p-5 lg:p-6">
+                <h3
+                  className="text-xs font-semibold uppercase tracking-[0.16em] mb-4 pb-3 border-b-2"
+                  style={{ borderBottomColor: accent }}
+                >
                   {title}
-                </dt>
-                <dd>
-                  <ul className="flex flex-wrap gap-x-7 gap-y-3">
-                    {group.fields.stackList?.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-center gap-2.5 text-text-secondary"
-                      >
-                        <TechLogo name={item} accent={accent} />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </dd>
+                </h3>
+                <ul className="space-y-3">
+                  {group.fields.stackList?.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-center gap-2.5 text-sm text-text-primary"
+                    >
+                      <TechLogo name={item} accent={accent} />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
             );
           })}
-        </dl>
+        </div>
       </div>
     </section>
   );

@@ -1,14 +1,5 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
-
-// Accent colors matching Services section editorial style
-const VALUE_COLORS = [
-  "#3B8DD6", // blue
-  "#0891B2", // cyan
-  "#7C3AED", // violet
-  "#059669", // emerald
-  "#D97706", // amber
-  "#4F46E5", // indigo
-];
+import { serviceAccent } from "@/lib/services";
 
 interface CoreValue {
   fields: {
@@ -21,12 +12,12 @@ interface CoreValue {
 }
 
 interface CoreValuesProps {
+  data: CoreValue[];
   eyebrow?: string;
   heading?: string;
-  data: CoreValue[];
 }
 
-/** Values as rows: title on the left, what it means on the right. */
+/** Values as cards in the Home page card style: colored top line, title, text. */
 export function CoreValues({ data, eyebrow, heading }: CoreValuesProps) {
   if (!data || data.length === 0) return null;
 
@@ -37,28 +28,29 @@ export function CoreValues({ data, eyebrow, heading }: CoreValuesProps) {
           {heading || "What drives us"}
         </SectionHeading>
 
-        <dl className="divide-y divide-black/10 border-y border-black/10">
-          {data.map((value, index) => (
-            <div
-              key={value.sys.id}
-              className="grid gap-2 py-6 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-8"
-            >
-              <dt className="flex items-center gap-3 self-start font-serif text-xl text-text-primary">
-                <span
-                  className="h-4 w-[2px] rounded-full"
-                  style={{
-                    backgroundColor: VALUE_COLORS[index % VALUE_COLORS.length],
-                  }}
-                  aria-hidden="true"
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          {data.map((value, index) => {
+            const accent = serviceAccent(index);
+            return (
+              <li
+                key={value.sys.id}
+                className="group bg-white rounded-lg border border-black/[0.06] border-t-[3px] shadow-[0_1px_2px_rgba(28,25,23,0.04),0_4px_16px_rgba(28,25,23,0.06)] p-6"
+                style={{ borderTopColor: accent.dot }}
+              >
+                <h3 className="font-serif heading-sm font-normal text-text-primary">
+                  {value.fields?.title}
+                </h3>
+                <div
+                  className="w-8 h-[2px] rounded-full mt-2 mb-4 transition-all duration-500 group-hover:w-16"
+                  style={{ backgroundColor: accent.dot }}
                 />
-                {value.fields?.title}
-              </dt>
-              <dd className="max-w-3xl text-text-secondary leading-relaxed">
-                {value.fields?.description}
-              </dd>
-            </div>
-          ))}
-        </dl>
+                <p className="text-text-secondary text-[0.925rem] leading-relaxed">
+                  {value.fields?.description}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
