@@ -144,10 +144,10 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href="mailto:info@ateedtech.com"
+                    href="mailto:sales@ateedtech.com"
                     className="text-stone-300 hover:text-accent transition-colors duration-200"
                   >
-                    info@ateedtech.com
+                    sales@ateedtech.com
                   </a>
                 </li>
               </ul>

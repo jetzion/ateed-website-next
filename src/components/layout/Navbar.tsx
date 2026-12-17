@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { useGSAP, gsap, ScrollTrigger } from "@/hooks/useGSAP";
+import { useGSAP, gsap } from "@/hooks/useGSAP";
 import { Button } from "@/components/ui/Button";
 import { MobileMenu } from "./MobileMenu";
 
@@ -30,22 +30,6 @@ export function Navbar() {
       { opacity: 0, y: -20 },
       { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" },
     );
-
-    // Scroll-triggered background change — trigger earlier on mobile
-    const isMd = window.matchMedia("(min-width: 768px)").matches;
-    const threshold = isMd ? 64 : 10;
-
-    ScrollTrigger.create({
-      start: `top -${threshold}`,
-      onUpdate: (self) => {
-        if (!navRef.current) return;
-        if (self.scroll() > threshold) {
-          navRef.current.classList.add("nav-scrolled");
-        } else {
-          navRef.current.classList.remove("nav-scrolled");
-        }
-      },
-    });
   }, []);
 
   const isActive = (href: string) => {
@@ -58,7 +42,7 @@ export function Navbar() {
     <>
       <nav
         ref={navRef}
-        className="fixed top-0 left-0 right-0 z-50 bg-transparent transition-[background-color,border-color,backdrop-filter] duration-300 border-b border-transparent [&.nav-scrolled]:bg-bg-primary/90 [&.nav-scrolled]:backdrop-blur-md [&.nav-scrolled]:border-border"
+        className="fixed top-0 left-0 right-0 z-50 bg-bg-primary/90 backdrop-blur-md border-b border-border"
         aria-label="Main navigation"
       >
         <div className="container mx-auto px-4 lg:px-8">
