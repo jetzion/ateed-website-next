@@ -72,7 +72,7 @@ src/
 ├── app/                 # Pages and routes (App Router)
 │   ├── layout.tsx       # Root layout with Navbar/Footer
 │   ├── page.tsx         # Homepage
-│   ├── api/             # chat, contact, audit, revalidate, generate-image
+│   ├── api/             # chat, contact (chat leads), contact-form, audit, revalidate, generate-image
 │   └── sitemap.ts       # Dynamic sitemap for SEO
 ├── components/
 │   ├── animations/      # GSAP animation wrappers
@@ -114,7 +114,10 @@ whole server stack as deleted (use fixed names + explicit `permissions`).
 ### API Route Conventions
 
 - Escape every user-supplied value with `esc()` before putting it in email HTML
-  (`src/lib/email.ts`). Never email addresses typed in by visitors.
+  (`src/lib/email.ts`). Never email addresses typed in by visitors; using one
+  as Reply-To on a sales-inbox email is fine (the Contact form does this).
+- Leads go to the sales inbox and, via `GOOGLE_SHEET_WEBHOOK_URL`, to the
+  Google Sheet with a `source` of `chatbot` or `contact-form`.
 - Rate-limit public POST routes with `isWithinRateLimit(route, ip, limit,
   windowSeconds)` from `src/lib/rateLimit.ts`. It is a no-op without
   `RATE_LIMIT_TABLE`, so local dev is never limited.

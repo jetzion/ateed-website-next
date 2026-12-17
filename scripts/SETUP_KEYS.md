@@ -66,7 +66,8 @@ Used by the Free Website Audit feature (`/api/audit`). Optional but strongly rec
 
 ## 3. `RESEND_API_KEY` — Email Notifications
 
-Used to send lead notifications (audits and chat contacts) to the sales inbox.
+Used to send lead notifications (audits, chat contacts and Contact page
+messages) to the sales inbox.
 Visitors are never emailed. Leave this unset locally: without it, emails are
 skipped with a console warning instead of reaching the real inbox.
 
@@ -92,6 +93,15 @@ This is not an API key — it's the email address where audit lead notifications
 
 ---
 
+## 5. `GOOGLE_SHEET_WEBHOOK_URL` — Lead Sheet (optional)
+
+A Google Apps Script web app URL. Chat leads and Contact page messages are
+POSTed to it as JSON (`name`, `email`, `phone`, `note`, `source`, `timestamp`)
+and appended to the leads sheet. Leave it unset locally so tests add no rows.
+In production it is the `GoogleSheetWebhookUrl` SST secret.
+
+---
+
 ## Verification
 
 After setting all keys, run:
@@ -110,3 +120,14 @@ curl -X POST http://localhost:3000/api/audit \
 
 You should receive a JSON response with audit scores within 15-30 seconds. If
 `RESEND_API_KEY` is set, this also emails the sales inbox.
+
+Test the Contact form endpoint:
+
+```bash
+curl -X POST http://localhost:3000/api/contact-form \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Test","email":"test@example.com","message":"Hello"}'
+```
+
+It returns `{"success":true}`, or an `error` message for missing or invalid
+fields.
