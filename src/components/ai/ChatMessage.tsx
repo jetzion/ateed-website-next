@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 export interface ChatMessageProps {
   role: "user" | "assistant";
   content: string;
@@ -100,13 +102,28 @@ function formatInline(text: string): React.ReactNode[] {
   return parts;
 }
 
+/** The robot avatar shown beside the assistant's messages. */
+export function BotAvatar() {
+  return (
+    <Image
+      src="/bot.png"
+      alt=""
+      width={460}
+      height={778}
+      className="h-9 w-auto shrink-0 self-end"
+    />
+  );
+}
+
 export function ChatMessage({ role, content }: ChatMessageProps) {
   const isUser = role === "user";
+  if (!content) return null;
 
   return (
     <div
-      className={`flex ${isUser ? "justify-end" : "justify-start"} animate-[fadeIn_0.2s_ease-out]`}
+      className={`flex items-end gap-2 ${isUser ? "justify-end" : "justify-start"} animate-[fadeIn_0.2s_ease-out]`}
     >
+      {!isUser && <BotAvatar />}
       <div
         className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
           isUser
