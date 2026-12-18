@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { BotAvatar, ChatMessage } from "./ChatMessage";
+import { useGSAP, gsap, ScrollTrigger } from "@/hooks/useGSAP";
 import { ChatContactForm } from "./ChatContactForm";
 
 interface Message {
@@ -12,6 +13,7 @@ interface Message {
 }
 
 const SESSION_LIMIT = 20;
+const LAG_FACTOR = 0.03; // px of launcher offset per px/s of scroll velocity
 const GREETING = "Hi! I'm Ateed Tech's AI assistant. How can I help you today?";
 const STORAGE_KEY = "ateed-chat";
 const SESSION_TTL = 24 * 60 * 60 * 1000; // 24 hours
@@ -36,6 +38,26 @@ export function ChatWidget() {
   const formSubmittedRef = useRef(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isHydrated, setIsHydrated] = useState(false);
+  const launcherRef = useRef<HTMLDivElement>(null);
+
+  // Let the launcher trail the page while scrolling, then settle back
+  useGSAP(() => {
+    const yTo = gsap.quickTo(launcherRef.current, "y", {
+      duration: 0.5,
+      ease: "power3.out",
+    });
+    const settle = gsap
+      .delayedCall(0.15, () => {
+        yTo(0);
+      })
+      .pause();
+    ScrollTrigger.create({
+      onUpdate: (self) => {
+        yTo(gsap.utils.clamp(-60, 60, -self.getVelocity() * LAG_FACTOR));
+        settle.restart(true);
+      },
+    });
+  }, []);
 
   const scrollToBottom = useCallback(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -445,40 +467,45 @@ export function ChatWidget() {
       )}
 
       {/* Floating Button */}
-      <button
-        onClick={() => setIsOpen((prev) => !prev)}
-        className={`fixed bottom-4 right-4 z-50 flex items-center justify-center transition-all duration-300 hover:scale-105 md:bottom-6 md:right-6 ${
-          isOpen
-            ? "h-14 w-14 rounded-full bg-bg-dark text-white shadow-lg hover:bg-bg-dark-secondary"
-            : "w-32 md:w-40"
-        }`}
-        aria-label={isOpen ? "Close chat" : "Open chat"}
+      <div
+        ref={launcherRef}
+        className="fixed bottom-4 right-4 z-50 md:bottom-6 md:right-6"
       >
-        {isOpen ? (
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        ) : (
-          <Image
-            src="/chatbot.gif"
-            alt=""
-            width={1042}
-            height={778}
-            unoptimized
-            className="h-auto w-full"
-          />
-        )}
-      </button>
+        <button
+          onClick={() => setIsOpen((prev) => !prev)}
+          className={`flex items-center justify-center transition-all duration-300 hover:scale-105 ${
+            isOpen
+              ? "h-14 w-14 rounded-full bg-bg-dark text-white shadow-lg hover:bg-bg-dark-secondary"
+              : "w-32 md:w-40"
+          }`}
+          aria-label={isOpen ? "Close chat" : "Open chat"}
+        >
+          {isOpen ? (
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          ) : (
+            <Image
+              src="/chatbot.gif"
+              alt=""
+              width={1042}
+              height={778}
+              unoptimized
+              className="h-auto w-full"
+            />
+          )}
+        </button>
+      </div>
     </>
   );
 }
