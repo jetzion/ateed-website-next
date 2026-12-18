@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
-import { ChatMessage } from "./ChatMessage";
+import Image from "next/image";
+import { BotAvatar, ChatMessage } from "./ChatMessage";
 import { ChatContactForm } from "./ChatContactForm";
 
 interface Message {
@@ -374,7 +375,8 @@ export function ChatWidget() {
               ),
             )}
             {isStreaming && messages[messages.length - 1]?.content === "" && (
-              <div className="flex justify-start">
+              <div className="flex items-end justify-start gap-2">
+                <BotAvatar />
                 <div className="flex gap-1 rounded-2xl rounded-bl-md bg-bg-cream px-4 py-3">
                   <span className="h-2 w-2 animate-bounce rounded-full bg-text-tertiary [animation-delay:0ms]" />
                   <span className="h-2 w-2 animate-bounce rounded-full bg-text-tertiary [animation-delay:150ms]" />
@@ -445,10 +447,10 @@ export function ChatWidget() {
       {/* Floating Button */}
       <button
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full shadow-lg transition-all duration-300 hover:scale-105 md:bottom-6 md:right-6 ${
+        className={`fixed bottom-4 right-4 z-50 flex items-center justify-center transition-all duration-300 hover:scale-105 md:bottom-6 md:right-6 ${
           isOpen
-            ? "bg-bg-dark text-white hover:bg-bg-dark-secondary"
-            : "bg-accent-strong text-white hover:bg-accent-hover"
+            ? "h-14 w-14 rounded-full bg-bg-dark text-white shadow-lg hover:bg-bg-dark-secondary"
+            : "w-32 md:w-40"
         }`}
         aria-label={isOpen ? "Close chat" : "Open chat"}
       >
@@ -467,18 +469,14 @@ export function ChatWidget() {
             <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         ) : (
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-          </svg>
+          <Image
+            src="/chatbot.gif"
+            alt=""
+            width={1042}
+            height={778}
+            unoptimized
+            className="h-auto w-full"
+          />
         )}
       </button>
     </>
