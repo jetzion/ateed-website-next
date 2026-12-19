@@ -24,7 +24,7 @@ export function HomeCTA() {
           </TextReveal>
 
           <FadeIn delay={0.3}>
-            <p className="text-lg text-text-tertiary leading-relaxed mb-10 max-w-xl mx-auto">
+            <p className="text-lg text-text-tertiary leading-relaxed mb-10 max-w-3xl mx-auto">
               Let&apos;s discuss how we can turn your vision into software that
               makes a difference.
             </p>
