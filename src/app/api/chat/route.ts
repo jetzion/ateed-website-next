@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
+import { streamChatReply } from "@/lib/openrouter";
 import { getClientIP, isWithinRateLimit } from "@/lib/rateLimit";
 
-const OPENAI_API_URL = "https://api.openai.com/v1/chat/completions";
-const MODEL = "gpt-4o-mini";
 const MAX_HISTORY_MESSAGES = 20;
 const MAX_MESSAGE_LENGTH = 2000;
 
@@ -64,8 +63,7 @@ GUARDRAILS
 - Uncertainty: be honest. "I'm not sure about that — our sales team would know better. Drop your details below and they'll call you!"`;
 
 export async function POST(request: NextRequest) {
-  const apiKey = process.env.OPENAI_API_KEY_TEST;
-  if (!apiKey) {
+  if (!process.env.OPENROUTER_API_KEY) {
     return NextResponse.json(
       { error: "Chat is currently unavailable. Please try again later." },
       { status: 503 },
@@ -112,85 +110,41 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // Bound OpenAI cost per request: only the recent history is sent.
+  // Bound cost per request: only the recent history is sent.
   const recentMessages = messages.slice(-MAX_HISTORY_MESSAGES);
 
   try {
-    const response = await fetch(OPENAI_API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: MODEL,
-        max_tokens: 1024,
-        stream: true,
-        messages: [
-          { role: "system", content: SYSTEM_PROMPT },
-          ...recentMessages.map((m) => ({
-            role: m.role === "user" ? "user" : "assistant",
-            content: m.content,
-          })),
-        ],
-      }),
-    });
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error("OpenAI API error:", response.status, errorText);
+    const reply = await streamChatReply([
+      { role: "system", content: SYSTEM_PROMPT },
+      ...recentMessages.map((m) => ({
+        role: m.role === "user" ? ("user" as const) : ("assistant" as const),
+        content: m.content,
+      })),
+    ]);
+    if (!reply) {
       return NextResponse.json(
-        { error: "Failed to get a response. Please try again." },
-        { status: 502 },
+        {
+          error:
+            "Our chat is very busy right now. Please call +1-561-462-8333 or use our contact page.",
+        },
+        { status: 503 },
       );
     }
 
+    const encoder = new TextEncoder();
     const stream = new ReadableStream({
       async start(controller) {
-        const reader = response.body?.getReader();
-        if (!reader) {
-          controller.close();
-          return;
-        }
-
-        const decoder = new TextDecoder();
-        let buffer = "";
-
         try {
-          while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-
-            buffer += decoder.decode(value, { stream: true });
-            const lines = buffer.split("\n");
-            buffer = lines.pop() ?? "";
-
-            for (const line of lines) {
-              if (line.startsWith("data: ")) {
-                const data = line.slice(6);
-                if (data === "[DONE]") continue;
-
-                try {
-                  const parsed = JSON.parse(data);
-                  const text = parsed.choices?.[0]?.delta?.content;
-                  if (text) {
-                    controller.enqueue(
-                      new TextEncoder().encode(
-                        `data: ${JSON.stringify({ text })}\n\n`,
-                      ),
-                    );
-                  }
-                } catch {
-                  // Skip unparseable lines
-                }
-              }
-            }
+          for await (const text of reply) {
+            controller.enqueue(
+              encoder.encode(`data: ${JSON.stringify({ text })}\n\n`),
+            );
           }
-        } finally {
-          controller.enqueue(new TextEncoder().encode("data: [DONE]\n\n"));
-          controller.close();
-          reader.releaseLock();
+        } catch (error) {
+          console.error("Chat stream interrupted:", error);
         }
+        controller.enqueue(encoder.encode("data: [DONE]\n\n"));
+        controller.close();
       },
     });
 

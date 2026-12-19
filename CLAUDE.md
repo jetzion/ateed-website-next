@@ -84,6 +84,7 @@ src/
 └── lib/
     ├── contentful.ts    # Contentful client and fetchers
     ├── email.ts         # Resend lead notifications (sales inbox only)
+    ├── openrouter.ts    # Chat replies: free model, then capped paid fallback
     ├── rateLimit.ts     # DynamoDB-backed per-IP rate limiting
     ├── audit.ts         # PageSpeed result formatting
     └── gsap.ts          # GSAP plugin registration

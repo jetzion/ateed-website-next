@@ -12,7 +12,7 @@ are gitignored). Only the Contentful keys are required:
 ```env
 CONTENTFUL_SPACE_ID=750wikp5ao9z
 CONTENTFUL_ACCESS_TOKEN=...
-OPENAI_API_KEY_TEST=sk-proj-...
+OPENROUTER_API_KEY=sk-or-v1-...
 GOOGLE_PSI_API_KEY=AIza...
 RESEND_API_KEY=re_...
 AUDIT_NOTIFICATION_EMAIL=sales@ateedtech.com
@@ -33,17 +33,21 @@ In production these come from SST secrets, not env files:
 
 ---
 
-## 1. `OPENAI_API_KEY_TEST` — AI Chatbot
+## 1. `OPENROUTER_API_KEY` — AI Chatbot
 
-Used by the AI chat widget (`/api/chat`).
+Used by the AI chat widget (`/api/chat`). Replies come from a free model; if it
+fails, a low-cost paid model answers, up to 200 replies per day site-wide
+(models and cap are in `src/lib/openrouter.ts`). The cap needs
+`RATE_LIMIT_TABLE`, so it does not apply locally.
 
-1. Go to [platform.openai.com](https://platform.openai.com/)
-2. Sign in or create an account
-3. Navigate to **API Keys** in the left sidebar
-4. Click **Create new secret key**, give it a name (e.g., "ateed-website")
-5. Copy the key — it starts with `sk-proj-`
+1. Go to [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys)
+2. Create a key and set a **credit limit** with a daily reset (e.g. $1) as a
+   hard spending cap
+3. Copy the key — it starts with `sk-or-`
+4. Add credits. With none, the paid fallback cannot run. Buying at least $10
+   also raises the free-model limit from 50 to 1,000 requests/day.
 
-**Pricing:** Pay-per-token. See [openai.com/pricing](https://openai.com/pricing).
+In production it is the `OpenRouterApiKey` SST secret.
 
 ---
 

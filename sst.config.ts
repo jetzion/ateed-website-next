@@ -19,7 +19,7 @@ export default $config({
   async run() {
     const contentfulSpaceId = new sst.Secret("ContentfulSpaceId");
     const contentfulAccessToken = new sst.Secret("ContentfulAccessToken");
-    const openaiApiKey = new sst.Secret("OpenAiApiKey");
+    const openRouterApiKey = new sst.Secret("OpenRouterApiKey");
     const resendApiKey = new sst.Secret("ResendApiKey");
     const googlePsiApiKey = new sst.Secret("GooglePsiApiKey");
     const googleSheetWebhookUrl = new sst.Secret("GoogleSheetWebhookUrl");
@@ -111,7 +111,7 @@ export default $config({
       environment: {
         CONTENTFUL_SPACE_ID: contentfulSpaceId.value,
         CONTENTFUL_ACCESS_TOKEN: contentfulAccessToken.value,
-        OPENAI_API_KEY_TEST: openaiApiKey.value,
+        OPENROUTER_API_KEY: openRouterApiKey.value,
         RESEND_API_KEY: resendApiKey.value,
         GOOGLE_PSI_API_KEY: googlePsiApiKey.value,
         GOOGLE_SHEET_WEBHOOK_URL: googleSheetWebhookUrl.value,
