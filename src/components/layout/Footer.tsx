@@ -11,7 +11,6 @@ const navLinks = [
   // Temporarily hidden — restore when Google PageSpeed access returns
   // { href: "/free-audit", label: "Free Audit" },
   { href: "/contact", label: "Contact Us" },
-  { href: "/privacy-policy", label: "Privacy Policy" },
 ];
 
 const socialLinks = [
@@ -74,10 +73,6 @@ const socialLinks = [
 ];
 
 export function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
     <footer
       className="relative bg-bg-dark text-white overflow-clip"
@@ -98,7 +93,7 @@ export function Footer() {
       />
 
       <div className="container mx-auto px-4 lg:px-8 py-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-16">
           {/* Brand column */}
           <div className="space-y-4">
             <span className="font-serif text-2xl font-medium">Ateed Tech</span>
@@ -110,10 +105,10 @@ export function Footer() {
 
           {/* Nav links column */}
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-text-tertiary mb-6">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-text-tertiary mb-4">
               Navigation
             </h3>
-            <ul className="space-y-3">
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-3">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -130,7 +125,7 @@ export function Footer() {
           {/* Contact + Social column */}
           <div className="space-y-6">
             <div>
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-text-tertiary mb-6">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-text-tertiary mb-4">
                 Get in Touch
               </h3>
               <ul className="space-y-3">
@@ -174,32 +169,17 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-16 pt-8 border-t border-border-dark flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-8 pt-6 border-t border-border-dark flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
           <p className="text-text-tertiary text-sm">
             Copyright &copy; 2019&ndash;{new Date().getFullYear()} Ateed Tech LLC.
           </p>
 
-          <button
-            onClick={scrollToTop}
-            className="text-text-tertiary hover:text-accent text-sm transition-colors duration-200 flex items-center gap-1"
-            aria-label="Back to top"
+          <Link
+            href="/privacy-policy"
+            className="text-text-tertiary hover:text-accent text-sm transition-colors duration-200"
           >
-            Back to top
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M5 15l7-7 7 7"
-              />
-            </svg>
-          </button>
+            Privacy Policy
+          </Link>
         </div>
       </div>
     </footer>
