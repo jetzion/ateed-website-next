@@ -42,7 +42,7 @@ declare module "sst" {
       "type": "sst.sst.Secret"
       "value": string
     }
-    "OpenAiApiKey": {
+    "OpenRouterApiKey": {
       "type": "sst.sst.Secret"
       "value": string
     }
